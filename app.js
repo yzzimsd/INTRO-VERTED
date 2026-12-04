@@ -2180,7 +2180,7 @@ console.log("INTRO-VERTED Game Zone and Profile navigation connected!");
 
   /* PROFILE — LOCAL DEVICE STORAGE */
   function buildProfile() {
-    if (!profileSection || $("ivProfilePanel")) return;
+    if (!profileSection || $("ivSaveProfile") || $("ivProfilePanel")) return;
 
     const saved = store.get("profile", {});
     const panel = document.createElement("div");
