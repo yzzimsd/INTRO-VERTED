@@ -1152,3 +1152,30 @@ body:not(.light) .study-workspace {
     padding: 14px;
   }
 }
+
+
+/* STUDY CORNER DARK MODE TEXT FIX */
+
+body:not(.light) .study-heading h1,
+body:not(.light) .study-empty-state h2,
+body:not(.light) .study-tool-card strong {
+  color: #ffffff !important;
+}
+
+body:not(.light) .study-heading span {
+  color: #d8baff !important;
+}
+
+body:not(.light) .study-heading p,
+body:not(.light) .study-empty-state p,
+body:not(.light) .study-tool-card small {
+  color: #e0d3ed !important;
+}
+
+body:not(.light) .study-tool-card {
+  color: #ffffff !important;
+}
+
+body:not(.light) .study-header .guest-btn {
+  color: #ffffff !important;
+}
