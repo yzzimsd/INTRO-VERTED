@@ -59,19 +59,31 @@
     </div>
   </section>
 
-  <!-- LOGIN / SIGNUP / GUEST SCREEN -->
-  <section id="welcome" class="screen welcome-screen hidden">
-    <div class="welcome-card">
-      <div class="mini-logo">I<span>V</span></div>
-      <p class="intro-label">WELCOME TO YOUR SPACE</p>
-      <h1>Ready to explore?</h1>
-      <p>Learn something new. Play a little. Grow every day.</p>
+<!-- NICKNAME WELCOME SCREEN -->
+<section id="welcome" class="screen welcome-screen hidden">
+  <div class="welcome-card">
+    <div class="mini-logo">I<span>V</span></div>
+    <p class="intro-label">WELCOME TO YOUR SPACE</p>
+    <h1>Ready to explore?</h1>
+    <p>What should we call you?</p>
 
-      <button class="primary-btn full-btn" id="loginBtn">Log In</button>
-      <button class="secondary-btn full-btn" id="signupBtn">Create Account</button>
-      <button class="guest-btn" id="guestBtn">Continue as Guest</button>
-    </div>
-  </section>
+    <input
+      type="text"
+      id="ivNicknameInput"
+      maxlength="24"
+      placeholder="Enter your nickname"
+      autocomplete="nickname"
+    >
+
+    <button class="primary-btn full-btn" id="guestBtn">
+      Let's Go ✨
+    </button>
+
+    <p class="nickname-note">
+      No account needed. Just come as you are.
+    </p>
+  </div>
+</section>
 
   <!-- MAIN DASHBOARD -->
   <section id="dashboard" class="screen dashboard-screen hidden">
