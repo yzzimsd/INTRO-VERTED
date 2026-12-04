@@ -1,6 +1,7 @@
 const intro = document.getElementById("intro");
 const welcome = document.getElementById("welcome");
 const dashboard = document.getElementById("dashboard");
+const studySection = document.getElementById("studySection");
 
 const themeToggle = document.getElementById("themeToggle");
 const soundToggle = document.getElementById("soundToggle");
@@ -106,6 +107,7 @@ function showScreen(screen) {
   confirmation.classList.add("hidden");
   welcome.classList.add("hidden");
   dashboard.classList.add("hidden");
+  studySection.classList.add("hidden");
 
   screen.classList.remove("hidden");
 }
@@ -136,10 +138,6 @@ document.getElementById("noBtn").addEventListener("click", () => {
 });
 
 
-document.getElementById("skipBtn").addEventListener("click", () => {
-  enterWelcome();
-});
-
 // LOGIN AND SIGNUP PLACEHOLDERS
 
 document.getElementById("loginBtn").addEventListener("click", () => {
@@ -168,12 +166,19 @@ document.querySelectorAll("[data-feature]").forEach(button => {
       return;
     }
 
+    if (feature === "Study") {
+      showScreen(studySection);
+      return;
+    }
+
     alert(feature + " is coming soon!");
   });
 });
 
-document.getElementById("aiButton").addEventListener("click", () => {
-  alert("LoopAI is coming soon!");
+// BACK TO DASHBOARD
+
+document.getElementById("studyBackBtn").addEventListener("click", () => {
+  showScreen(dashboard);
 });
 
 
