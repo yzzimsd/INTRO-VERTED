@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -114,117 +113,142 @@
   </section>
 
 
+
   <!-- MAIN DASHBOARD -->
-  <section id="dashboard" class="screen dashboard-screen hidden">
+  <section id="dashboard" class="screen dashboard-screen">
 
     <header class="dashboard-header">
-
       <div>
-        <p class="intro-label">YOUR PERSONAL SPACE</p>
+        <p class="intro-label">YOUR LITTLE CORNER ✨</p>
         <h1>Hello, Learner! 💜</h1>
-        <p>What would you like to do today?</p>
+        <p>Ready to learn, play, and grow today?</p>
       </div>
-
-      <div class="mini-logo">IV</div>
-
+      <div class="mini-logo">I<span>V</span></div>
     </header>
 
+    <!-- DAILY GREETING -->
+    <div class="dashboard-welcome">
+      <div>
+        <span>🌷 A NEW DAY, A NEW CHANCE</span>
+        <h2>You've got this!</h2>
+        <p>Take your time. Every little progress matters.</p>
+      </div>
+      <div class="welcome-decoration">☁️</div>
+    </div>
+
+    <!-- POINTS AND STREAK -->
+    <div class="stats-grid">
+      <div class="stat-card points-card">
+        <span>🪙</span>
+        <small>MY LOOP POINTS</small>
+        <h2 id="loopPoints">0</h2>
+        <p>Keep collecting!</p>
+      </div>
+
+      <div class="stat-card streak-card">
+        <span>🌟</span>
+        <small>MY ACHIEVEMENTS</small>
+        <h2 id="achievementCount">0</h2>
+        <p>Little wins count!</p>
+      </div>
+    </div>
 
     <!-- DAILY REMINDER -->
     <div class="daily-card">
-
-      <p>✨ YOUR DAILY REMINDER</p>
-
+      <span>💌 YOUR DAILY REMINDER</span>
       <h2>Small steps still move you forward.</h2>
-
-      <p>Every little effort counts. Keep learning!</p>
-
+      <p>Believe in yourself. You're doing better than you think!</p>
     </div>
 
-
-    <!-- FEATURES -->
-    <h2 class="section-heading">
-      Explore INTRO-VERTED
-    </h2>
+    <!-- FEATURE SECTION -->
+    <div class="dashboard-section-title">
+      <div>
+        <h2>Explore your world 🌈</h2>
+        <p>What are we doing today?</p>
+      </div>
+      <span>✦</span>
+    </div>
 
     <div class="feature-grid">
 
-      <button class="feature-card" data-feature="Study">
-        📚
-        <strong>Study</strong>
-        <small>Notes and flashcards</small>
+      <button class="feature-card study-feature" data-feature="Study">
+        <span class="feature-icon">📚</span>
+        <strong>Study Corner</strong>
+        <small>Notes, quizzes and flashcards</small>
       </button>
 
-      <button class="feature-card" data-feature="LoopAI">
-        🤖
+      <button class="feature-card ai-feature" data-feature="LoopAI">
+        <span class="feature-icon">🤖</span>
         <strong>LoopAI</strong>
-        <small>Your AI study companion</small>
+        <small>Your study companion</small>
       </button>
 
-      <button class="feature-card" data-feature="Play">
-        🎮
-        <strong>Play</strong>
-        <small>Games and challenges</small>
+      <button class="feature-card play-feature" data-feature="Play">
+        <span class="feature-icon">🎮</span>
+        <strong>Game Zone</strong>
+        <small>Games and fun challenges</small>
       </button>
 
-      <button class="feature-card" data-feature="Rewards">
-        🪙
+      <button class="feature-card reward-feature" data-feature="Rewards">
+        <span class="feature-icon">🎁</span>
         <strong>Rewards</strong>
         <small>Your Loop Points</small>
       </button>
 
-      <button class="feature-card" data-feature="Planner">
-        🗓️
-        <strong>Planner</strong>
-        <small>Organize your day</small>
+      <button class="feature-card planner-feature" data-feature="Planner">
+        <span class="feature-icon">🗓️</span>
+        <strong>My Planner</strong>
+        <small>Organize your tasks</small>
       </button>
 
-      <button class="feature-card" data-feature="Profile">
-        👤
-        <strong>Profile</strong>
-        <small>Your progress</small>
+      <button class="feature-card profile-feature" data-feature="Profile">
+        <span class="feature-icon">👤</span>
+        <strong>My Profile</strong>
+        <small>Your personal space</small>
       </button>
 
     </div>
 
+    <!-- LITTLE MOTIVATION -->
+    <div class="motivation-card">
+      <span>🌻</span>
+      <div>
+        <strong>A little reminder</strong>
+        <p>You don't have to be perfect. Just keep going.</p>
+      </div>
+    </div>
 
     <!-- AI BUTTON -->
-    <button id="aiButton" class="ai-float">
+    <button id="aiButton" class="ai-float" aria-label="Open LoopAI">
       🤖
     </button>
 
-
     <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
-
       <button class="active" data-feature="Home">
         ⌂
         <small>Home</small>
       </button>
-
       <button data-feature="Study">
         ▤
         <small>Study</small>
       </button>
-
       <button data-feature="Play">
         ♧
         <small>Play</small>
       </button>
-
       <button data-feature="Rewards">
         ◇
         <small>Rewards</small>
       </button>
-
       <button data-feature="Profile">
         ○
         <small>Profile</small>
       </button>
-
     </nav>
 
   </section>
+
 
 
   <!-- JAVASCRIPT -->
