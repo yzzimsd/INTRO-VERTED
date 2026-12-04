@@ -1288,3 +1288,366 @@ body {
   right: 0;
   z-index: 9999;
 }
+
+
+/* ======================================
+   STUDY CORNER — FUNCTIONAL TOOL STYLES
+====================================== */
+
+.tool-topline {
+  margin-bottom: 22px;
+}
+
+.tool-topline > span {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.tool-topline h2 {
+  font-size: 24px;
+  margin: 7px 0;
+}
+
+.tool-topline p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.study-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.study-form label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.study-form input,
+.study-form textarea,
+.study-form select,
+.study-search {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.study-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.study-form input:focus,
+.study-form textarea:focus,
+.study-form select:focus,
+.study-search:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(190,150,230,.13);
+}
+
+.study-action {
+  padding: 12px 17px;
+  border-radius: 15px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  transition: .2s;
+}
+
+.study-action:active {
+  transform: scale(.97);
+}
+
+.primary-action {
+  color: #51396b;
+  background: linear-gradient(110deg,#d9b9ff,#f6cce9,#b9eee0);
+}
+
+.subtle-action {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.study-action:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.study-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 25px 0;
+}
+
+.study-workspace h3 {
+  margin: 15px 0;
+  font-size: 15px;
+}
+
+.flashcard-review {
+  margin: 18px 0 25px;
+  text-align: center;
+}
+
+.flashcard-review > small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.flashcard-face {
+  width: 100%;
+  min-height: 190px;
+  margin: 12px 0;
+  padding: 25px;
+  border-radius: 23px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg,#eadcff,#fff0f6,#e6fff5);
+  color: #51396b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-family: inherit;
+}
+
+.flashcard-face span,
+.flashcard-face small {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.flashcard-face strong {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.study-button-row {
+  display: flex;
+  gap: 10px;
+}
+
+.study-button-row .study-action {
+  flex: 1;
+}
+
+.study-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 15px;
+}
+
+.study-list-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.study-list-item > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.study-list-item strong,
+.study-list-item small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.study-list-item strong {
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.study-list-item small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.study-mini-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.study-mini-actions button {
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(190,150,230,.16);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.note-item {
+  align-items: flex-start;
+}
+
+.study-empty-message {
+  padding: 20px 5px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.study-search {
+  margin: 10px 0;
+}
+
+.quiz-progress {
+  height: 8px;
+  overflow: hidden;
+  margin: 15px 0 22px;
+  border-radius: 20px;
+  background: var(--border);
+}
+
+.quiz-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#c79af2,#f1b8df,#9ce1d0);
+  transition: width .3s;
+}
+
+.quiz-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+}
+
+.quiz-card h3 {
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+
+.quiz-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-choice {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--panel);
+  color: var(--text);
+  text-align: left;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.quiz-choice:disabled {
+  opacity: 1;
+}
+
+.quiz-choice.correct {
+  border-color: #58b994;
+  background: rgba(88,185,148,.18);
+}
+
+.quiz-choice.incorrect {
+  border-color: #dc8298;
+  background: rgba(220,130,152,.18);
+}
+
+.quiz-feedback {
+  min-height: 25px;
+  margin: 14px 0;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.quiz-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  padding: 25px 10px;
+  text-align: center;
+}
+
+.quiz-result > span {
+  font-size: 48px;
+}
+
+.quiz-result > strong {
+  color: var(--primary);
+  font-size: 42px;
+}
+
+.quiz-result p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.material-url {
+  margin-top: 5px;
+}
+
+body:not(.light) .flashcard-face {
+  background: linear-gradient(145deg,#382b4b,#452b40,#25443d);
+  color: #f0e7fa;
+}
+
+body:not(.light) .study-list-item,
+body:not(.light) .quiz-card {
+  background: #211a2d;
+}
+
+body:not(.light) .study-form input,
+body:not(.light) .study-form textarea,
+body:not(.light) .study-form select,
+body:not(.light) .study-search {
+  background: #211a2d;
+  color: #eee4fa;
+}
+
+body:not(.light) .quiz-choice {
+  background: #30253e;
+  color: #eee4fa;
+}
+
+@media(max-width:380px) {
+  .study-workspace {
+    padding: 18px 13px;
+  }
+
+  .study-list-item {
+    flex-direction: column;
+  }
+
+  .study-mini-actions {
+    flex-direction: row;
+  }
+}
