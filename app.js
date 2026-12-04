@@ -2491,3 +2491,29 @@ console.log("INTRO-VERTED Game Zone and Profile navigation connected!");
   console.log("INTRO-VERTED Game Zone loaded: 11 games + Profile.");
 
 })();
+
+
+/* FIX: BOTTOM NAVIGATION ON ALL SECTIONS */
+document.addEventListener("click", function(event) {
+  const button = event.target.closest(".bottom-nav [data-feature]");
+  if (!button) return;
+
+  const feature = button.dataset.feature;
+
+  if (feature !== "Home" && feature !== "Study") return;
+
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  // Reset inline visibility from the old navigation.
+  document.querySelectorAll(
+    "#intro, #confirmation, #welcome, #dashboard, #studySection, #gameSection, #profileSection"
+  ).forEach(section => {
+    if (section) section.style.display = "";
+  });
+
+  showScreen(feature === "Home" ? dashboard : studySection);
+}, true);
+
+console.log("INTRO-VERTED navigation fix loaded!");
+
