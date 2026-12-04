@@ -1,4 +1,3 @@
-
 const intro = document.getElementById("intro");
 const welcome = document.getElementById("welcome");
 const dashboard = document.getElementById("dashboard");
@@ -99,24 +98,43 @@ for (let i = 0; i < 45; i++) {
   particles.appendChild(particle);
 }
 
-// SCREEN NAVIGATION
+
+const confirmation = document.getElementById("confirmation");
 
 function showScreen(screen) {
   intro.classList.add("hidden");
+  confirmation.classList.add("hidden");
   welcome.classList.add("hidden");
   dashboard.classList.add("hidden");
 
   screen.classList.remove("hidden");
 }
 
-function enterWelcome() {
-  showScreen(welcome);
+// Enter intro → Yes/No screen
+function enterConfirmation() {
+  showScreen(confirmation);
 }
 
 document.getElementById("enterBtn").addEventListener("click", () => {
   playChime();
-  enterWelcome();
+  enterConfirmation();
 });
+
+document.getElementById("skipBtn").addEventListener("click", () => {
+  enterConfirmation();
+});
+
+// YES → Login / Signup / Guest
+document.getElementById("yesBtn").addEventListener("click", () => {
+  playChime();
+  showScreen(welcome);
+});
+
+// NO → Back to intro
+document.getElementById("noBtn").addEventListener("click", () => {
+  showScreen(intro);
+});
+
 
 document.getElementById("skipBtn").addEventListener("click", () => {
   enterWelcome();
