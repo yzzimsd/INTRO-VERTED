@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d29">
+  <title>INTRO-VERTED | Learn. Play. Grow.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <button id="themeToggle" class="theme-toggle" aria-label="Switch theme">☀️</button>
+  <button id="soundToggle" class="sound-toggle">🔊 Sound On</button>
+
+  <!-- CINEMATIC INTRO -->
+  <section id="intro" class="screen intro-screen">
+    <div class="stars"></div>
+    <div class="chamber">
+      <div class="ceiling-glow"></div>
+      <div class="side-light left-light"></div>
+      <div class="side-light right-light"></div>
+
+      <div class="portal">
+        <div class="portal-ring ring-one"></div>
+        <div class="portal-ring ring-two"></div>
+        <div class="portal-center"></div>
+      </div>
+
+      <div class="cloud cloud-one"></div>
+      <div class="cloud cloud-two"></div>
+      <div class="cloud cloud-three"></div>
+      <div id="particles"></div>
+    </div>
+
+    <div class="intro-content">
+      <p class="intro-label">A NEW WORLD OF LEARNING</p>
+      <h1>INTRO<span>-</span>VERTED</h1>
+      <p class="tagline">Your little corner to learn, play, and grow.</p>
+      <button id="enterBtn" class="primary-btn">ENTER THE WORLD ✨</button>
+    </div>
+
+    <button id="skipBtn" class="skip-btn">Skip Intro →</button>
+  </section>
+
+  <!-- ENTRY OPTIONS -->
+  <section id="welcome" class="screen welcome-screen hidden">
+    <div class="welcome-card">
+      <div class="mini-logo">I<span>V</span></div>
+      <p class="intro-label">WELCOME TO YOUR SPACE</p>
+      <h1>Ready to explore?</h1>
+      <p>Learn something new. Play a little. Grow every day.</p>
+
+      <button class="primary-btn full-btn" id="loginBtn">Log In</button>
+      <button class="secondary-btn full-btn" id="signupBtn">Create Account</button>
+      <button class="guest-btn" id="guestBtn">Continue as Guest</button>
+    </div>
+  </section>
+
+  <!-- MAIN DASHBOARD -->
+  <section id="dashboard" class="screen dashboard-screen hidden">
+    <header class="dashboard-header">
+      <div>
+        <p class="intro-label">YOUR PERSONAL SPACE</p>
+        <h1>Hello, Learner! 💜</h1>
+        <p>What would you like to do today?</p>
+      </div>
+      <div class="mini-logo">IV</div>
+    </header>
+
+    <div class="daily-card">
+      <p>✨ YOUR DAILY REMINDER</p>
+      <h2>Small steps still move you forward.</h2>
+      <p>Every little effort counts. Keep learning!</p>
+    </div>
+
+    <h2 class="section-heading">Explore INTRO-VERTED</h2>
+
+    <div class="feature-grid">
+      <button class="feature-card" data-feature="Study">
+        📚 <strong>Study</strong>
+        <small>Notes and flashcards</small>
+      </button>
+
+      <button class="feature-card" data-feature="LoopAI">
+        🤖 <strong>LoopAI</strong>
+        <small>Your AI study companion</small>
+      </button>
+
+      <button class="feature-card" data-feature="Play">
+        🎮 <strong>Play</strong>
+        <small>Games and challenges</small>
+      </button>
+
+      <button class="feature-card" data-feature="Rewards">
+        🪙 <strong>Rewards</strong>
+        <small>Your Loop Points</small>
+      </button>
+
+      <button class="feature-card" data-feature="Planner">
+        🗓️ <strong>Planner</strong>
+        <small>Organize your day</small>
+      </button>
+
+      <button class="feature-card" data-feature="Profile">
+        👤 <strong>Profile</strong>
+        <small>Your progress</small>
+      </button>
+    </div>
+
+    <button id="aiButton" class="ai-float">🤖</button>
+
+    <nav class="bottom-nav">
+      <button class="active" data-feature="Home">⌂<small>Home</small></button>
+      <button data-feature="Study">▤<small>Study</small></button>
+      <button data-feature="Play">♧<small>Play</small></button>
+      <button data-feature="Rewards">◇<small>Rewards</small></button>
+      <button data-feature="Profile">○<small>Profile</small></button>
+    </nav>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
