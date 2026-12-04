@@ -1525,8 +1525,26 @@ console.log("INTRO-VERTED Game Zone and Profile navigation connected!");
   }
 
   function finishGame(text = "Great job!") {
-    addPoints(10);
-    state.finished = true;
+  addPoints(10);
+
+  const gamesPlayed =
+    Number(localStorage.getItem("iv_games_played") || 0) + 1;
+  localStorage.setItem("iv_games_played", gamesPlayed);
+  window.ivSyncLeaderboard?.();
+
+  state.finished = true;
+  const result = $("ivGameResult");
+  if (result) {
+    result.innerHTML = `
+      <div class="iv-win">
+        <h3>🎉 ${text}</h3>
+        <p>+10 Loop Points earned!</p>
+        <button data-iv-action="replay">Play Again</button>
+        <button data-iv-action="back">Back to Games</button>
+      </div>`;
+  }
+}
+
     const result = $("ivGameResult");
     if (result) {
       result.innerHTML = `
@@ -2541,49 +2559,85 @@ document.addEventListener("click", function(event) {
 console.log("INTRO-VERTED navigation fix loaded!");
 
 
-/* INTRO-VERTED VOLUNTARY LEADERBOARD */
+
+/* INTRO-VERTED SUPABASE COMMUNITY LEADERBOARD */
 (() => {
+  const SUPABASE_URL = "https://evoaxscmqwgeoinmjmnz.supabase.co";
+  const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
   const board = document.getElementById("ivHomeLeaderboard");
-  if (!board) return;
+  const message = document.getElementById("ivLeaderboardMessage");
+
+  if (!board || !window.supabase) {
+    if (message) message.textContent = "Leaderboard connection unavailable.";
+    return;
+  }
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const getName = () =>
+    (localStorage.getItem("introverted-nickname") || "Learner")
+      .trim()
+      .slice(0, 24);
 
   const getPoints = () => {
     try {
-      const stored = localStorage.getItem("iv_points");
-      if (stored !== null) return Number(JSON.parse(stored)) || 0;
-    } catch {}
-
-    return Number(localStorage.getItem("introverted-points")) || 0;
-  };
-
-  const getName = () =>
-    localStorage.getItem("introverted-nickname") || "Learner";
-
-  const getEntries = () => {
-    try {
-      return JSON.parse(localStorage.getItem("iv-shared-leaderboard") || "[]");
+      return Number(JSON.parse(localStorage.getItem("iv_points"))) || 0;
     } catch {
-      return [];
+      return 0;
     }
   };
 
-  const saveEntries = entries =>
-    localStorage.setItem("iv-shared-leaderboard", JSON.stringify(entries));
+  const getGames = () =>
+    Number(localStorage.getItem("iv_games_played") || 0);
 
-  const render = () => {
-    const entries = getEntries();
-    const mine = {
-      name: getName(),
-      points: getPoints()
-    };
+  async function ensurePlayer() {
+    let { data: { session }, error } = await db.auth.getSession();
+    if (error) throw error;
 
-    const all = [
-      ...entries.filter(e => e.name.toLowerCase() !== mine.name.toLowerCase()),
-      mine
-    ].sort((a, b) => b.points - a.points);
+    if (!session) {
+      const result = await db.auth.signInAnonymously();
+      if (result.error) throw result.error;
+      session = result.data.session;
+    }
 
-    board.innerHTML = "";
+    if (!session) throw new Error("Could not create player identity.");
+    return session.user.id;
+  }
 
-    all.forEach((player, index) => {
+  async function syncPlayer() {
+    const userId = await ensurePlayer();
+
+    const { error } = await db.from("leaderboard").upsert({
+      user_id: userId,
+      nickname: getName(),
+      total_points: getPoints(),
+      games_played: getGames(),
+      updated_at: new Date().toISOString()
+    }, {
+      onConflict: "user_id"
+    });
+
+    if (error) throw error;
+  }
+
+  async function loadLeaderboard() {
+    const { data, error } = await db
+      .from("leaderboard")
+      .select("nickname,total_points,games_played")
+      .order("total_points", { ascending: false })
+      .limit(100);
+
+    if (error) throw error;
+
+    board.replaceChildren();
+
+    if (!data || data.length === 0) {
+      board.textContent = "No scores yet. Be the first! 💜";
+      return;
+    }
+
+    data.forEach((player, index) => {
       const row = document.createElement("div");
       row.className = "leaderboard-player";
 
@@ -2595,89 +2649,56 @@ console.log("INTRO-VERTED navigation fix loaded!");
       info.className = "leaderboard-player-info";
 
       const name = document.createElement("strong");
-      name.textContent = player.name;
+      name.textContent = player.nickname;
 
       const detail = document.createElement("small");
-      detail.textContent = "Rank " + (index + 1);
+      detail.textContent = `${player.games_played} games played`;
 
       info.append(name, detail);
 
       const score = document.createElement("div");
       score.className = "leaderboard-player-score";
-      score.textContent = Number(player.points).toLocaleString() + " pts";
+      score.textContent =
+        `${Number(player.total_points).toLocaleString()} pts`;
 
       row.append(rank, info, score);
       board.appendChild(row);
     });
-  };
+  }
 
-  const message = text => {
-    document.getElementById("ivLeaderboardMessage").textContent = text;
-  };
-
-  document.getElementById("ivShareScore").addEventListener("click", () => {
-    const data = {
-      name: getName(),
-      points: getPoints()
-    };
-
-    const code = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
-    const field = document.getElementById("ivScoreCode");
-    field.value = code;
-    field.focus();
-    field.select();
-
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(code)
-        .then(() => message("Your score code is copied! Share it with others. 💜"))
-        .catch(() => message("Your score code is ready. Copy it above."));
-    } else {
-      message("Your score code is ready. Copy it above.");
-    }
-  });
-
-  document.getElementById("ivImportScore").addEventListener("click", () => {
-    const field = document.getElementById("ivScoreCode");
-
+  window.ivSyncLeaderboard = async function () {
     try {
-      const data = JSON.parse(decodeURIComponent(escape(atob(field.value.trim()))));
+      await syncPlayer();
+      await loadLeaderboard();
+      if (message) message.textContent = "Your score is synced! 💜";
+    } catch (error) {
+      console.error("Leaderboard sync error:", error);
+      if (message) message.textContent =
+        "Couldn't sync right now. Your local score is safe; try again later.";
+    }
+  };
 
-      if (
-        typeof data.name !== "string" ||
-        !data.name.trim() ||
-        !Number.isFinite(data.points) ||
-        data.points < 0
-      ) throw new Error("Invalid score");
+  async function startLeaderboard() {
+    try {
+      await ensurePlayer();
 
-      if (data.name.trim().toLowerCase() === getName().toLowerCase()) {
-        message("That's your own score!");
-        return;
+      if (localStorage.getItem("introverted-nickname")) {
+        await syncPlayer();
       }
 
-      const entries = getEntries().filter(
-        e => e.name.toLowerCase() !== data.name.trim().toLowerCase()
-      );
-
-      entries.push({
-        name: data.name.trim().slice(0, 24),
-        points: Math.floor(data.points)
-      });
-
-      saveEntries(entries);
-      render();
-      message("Score added to your local leaderboard! 💜");
-      field.value = "";
-    } catch {
-      message("That code is invalid. Please check and try again.");
+      await loadLeaderboard();
+    } catch (error) {
+      console.error("Leaderboard startup error:", error);
+      if (message) message.textContent =
+        "Couldn't connect to the leaderboard. Please refresh later.";
     }
-  });
+  }
 
-  document.getElementById("ivRefreshBoard").addEventListener("click", () => {
-    render();
-    message("Rankings refreshed!");
-  });
+  startLeaderboard();
 
-  render();
+  setInterval(() => {
+    loadLeaderboard().catch(error =>
+      console.error("Leaderboard refresh error:", error)
+    );
+  }, 20000);
 })();
-
-
