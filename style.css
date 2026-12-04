@@ -1722,3 +1722,39 @@ body {
     padding: 14px;
   }
 }
+
+
+.leaderboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.leaderboard-actions button,
+#ivImportScore {
+  background: var(--primary);
+  color: #30213e;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-weight: 800;
+}
+
+#ivScoreCode {
+  width: 100%;
+  min-height: 75px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font: inherit;
+  resize: vertical;
+}
+
+#ivLeaderboardMessage {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 9px;
+}
