@@ -1228,40 +1228,29 @@ body:not(.light) .study-header .guest-btn {
   border-color: rgba(194,165,225,.15) !important;
 }
 
-/* DASHBOARD — FIT TO SCREEN */
+/* KEEP DASHBOARD FIXED LIKE HOME */
 
 #dashboard {
+  position: fixed;
+  inset: 0;
+  width: 100%;
   height: 100dvh;
-  min-height: 100dvh;
-  overflow: hidden;
+  overflow: hidden !important;
   box-sizing: border-box;
-  padding: 16px 16px 90px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  padding-bottom: 90px;
 }
 
-#dashboard > * {
-  flex-shrink: 0;
-}
-
+/* Keep bottom navigation visible */
 #dashboard .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
-  width: 100%;
-  z-index: 100;
+  right: 0;
+  z-index: 999;
 }
 
-/* Smaller phone screens */
-@media (max-height: 750px) {
-  #dashboard {
-    gap: 8px;
-    padding-top: 10px;
-  }
-
-  #dashboard .greeting-card,
-  #dashboard .motivation-card {
-    padding: 12px;
-  }
+/* Prevent the page itself from scrolling */
+html,
+body {
+  overflow: hidden;
 }
