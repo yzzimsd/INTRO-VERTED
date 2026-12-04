@@ -1155,37 +1155,75 @@ body:not(.light) .study-workspace {
 
 
 
-/* STUDY CORNER — COMPLETE DARK MODE */
+
+/* STUDY CORNER — TRUE DARK THEME */
+
+body:not(.light) .study-screen {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(145,105,190,.13), transparent 40%),
+    radial-gradient(ellipse at 85% 70%, rgba(75,125,120,.10), transparent 40%),
+    linear-gradient(145deg, #171222, #241a32, #172725) !important;
+  color: #e8dff1 !important;
+}
+
+body:not(.light) .study-screen::before,
+body:not(.light) .study-screen::after {
+  opacity: .08;
+  filter: brightness(.5);
+}
+
+body:not(.light) .study-heading h1,
+body:not(.light) .study-empty-state h2 {
+  color: #eee4fa !important;
+}
+
+body:not(.light) .study-heading span {
+  color: #c4a1ed !important;
+}
+
+body:not(.light) .study-heading p,
+body:not(.light) .study-empty-state p {
+  color: #b7a9c5 !important;
+}
+
+/* ALL FOUR STUDY CARDS */
+
+body:not(.light) .study-tool-card {
+  border: 1px solid rgba(194,165,225,.13) !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.20);
+}
 
 body:not(.light) .study-tool-card:nth-child(1) {
-  background: linear-gradient(145deg, #49375f, #30243f) !important;
+  background: linear-gradient(145deg,#382b4b,#251e34) !important;
 }
 
 body:not(.light) .study-tool-card:nth-child(2) {
-  background: linear-gradient(145deg, #604052, #392a42) !important;
+  background: linear-gradient(145deg,#452b40,#2b2035) !important;
 }
 
 body:not(.light) .study-tool-card:nth-child(3) {
-  background: linear-gradient(145deg, #354e68, #2c3049) !important;
+  background: linear-gradient(145deg,#293c52,#22283c) !important;
 }
 
 body:not(.light) .study-tool-card:nth-child(4) {
-  background: linear-gradient(145deg, #315b50, #293b3b) !important;
+  background: linear-gradient(145deg,#25443d,#202e35) !important;
 }
 
-body:not(.light) .study-tool-card,
 body:not(.light) .study-tool-card strong {
-  color: #ffffff !important;
+  color: #f0e7fa !important;
 }
 
 body:not(.light) .study-tool-card small {
-  color: #e0d3ed !important;
+  color: #c2b4d0 !important;
 }
 
-body:not(.light) .study-tool-card {
-  color: #ffffff !important;
+body:not(.light) .study-workspace {
+  background: rgba(37,29,49,.92) !important;
+  border: 1px solid rgba(194,165,225,.12) !important;
 }
 
 body:not(.light) .study-header .guest-btn {
-  color: #ffffff !important;
+  background: #30253e !important;
+  color: #eee4fa !important;
+  border-color: rgba(194,165,225,.15) !important;
 }
