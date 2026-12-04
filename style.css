@@ -1682,3 +1682,26 @@ body {
   right: 0;
   z-index: 9999;
 }
+
+/* REMOVE FIXED LAYOUT — RESTORE NORMAL SCROLL */
+
+html,
+body {
+  height: auto !important;
+  min-height: 100%;
+  overflow: auto !important;
+  overflow-x: hidden !important;
+}
+
+#dashboard,
+#studySection {
+  position: static !important;
+  height: auto !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  inset: auto !important;
+}
+
+.bottom-nav {
+  position: static !important;
+}
