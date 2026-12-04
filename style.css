@@ -1034,3 +1034,98 @@ body:not(.light) .daily-card {
   }
 }
 
+
+/* =================================
+   STUDY CORNER FINAL DESIGN FIX
+================================= */
+
+.study-screen {
+  max-width: 760px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 35px 20px 50px;
+  color: var(--text);
+  background:
+    linear-gradient(145deg, #f5edff, #fff0f6, #edfff8);
+}
+
+body:not(.light) .study-screen {
+  background:
+    linear-gradient(145deg, #21172d, #30213d, #1d3030);
+}
+
+.study-tool-card {
+  width: 100%;
+  min-height: 155px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 6px 18px rgba(120, 90, 160, .10);
+  transition: .2s;
+}
+
+.study-tool-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(120, 90, 160, .16);
+}
+
+.study-tool-card:active {
+  transform: scale(.97);
+}
+
+.study-tool-card > span {
+  font-size: 32px;
+}
+
+.study-tool-card strong {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.study-tool-card small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.study-tool-card:nth-child(1) {
+  background: linear-gradient(135deg, #eadcff, #ffffff);
+}
+
+.study-tool-card:nth-child(2) {
+  background: linear-gradient(135deg, #ffe1ed, #ffffff);
+}
+
+.study-tool-card:nth-child(3) {
+  background: linear-gradient(135deg, #dff1ff, #ffffff);
+}
+
+.study-tool-card:nth-child(4) {
+  background: linear-gradient(135deg, #dcf8ed, #ffffff);
+}
+
+.study-workspace {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+}
+
+.study-empty-state h2 {
+  color: var(--text);
+}
+
+.study-empty-state p {
+  color: var(--muted);
+}
+
