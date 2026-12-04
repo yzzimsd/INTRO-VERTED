@@ -1,4 +1,3 @@
-
 const intro = document.getElementById("intro");
 const confirmation = document.getElementById("confirmation");
 const welcome = document.getElementById("welcome");
@@ -1188,3 +1187,201 @@ ivFeatureStyles.textContent = `
   }
 `;
 document.head.appendChild(ivFeatureStyles);
+
+
+// ======================================
+// INTRO-VERTED — GAME ZONE & PROFILE
+// ADD-ON: NAVIGATION + PROFILE SAVING
+// ======================================
+
+const ivGameSection = document.getElementById("gameSection");
+const ivProfileSection = document.getElementById("profileSection");
+const ivGameWorkspace = document.getElementById("ivGameWorkspace");
+
+// Extend existing screen navigation without replacing old features.
+const ivOriginalShowScreen = showScreen;
+
+showScreen = function(screen) {
+  [
+    intro,
+    confirmation,
+    welcome,
+    dashboard,
+    studySection,
+    ivGameSection,
+    ivProfileSection
+  ].forEach(item => {
+    if (item) item.classList.add("hidden");
+  });
+
+  if (screen) screen.classList.remove("hidden");
+  updateBottomNavigation(screen);
+};
+
+// Add matching bottom navigation to the new screens.
+["gameSection", "profileSection"].forEach(id => {
+  const section = document.getElementById(id);
+  const originalNav = dashboard.querySelector(".bottom-nav");
+
+  if (section && originalNav && !section.querySelector(".bottom-nav")) {
+    section.appendChild(originalNav.cloneNode(true));
+  }
+});
+
+// Connect Play and Profile buttons.
+// Capture phase prevents the old "coming soon" alert.
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-feature]");
+  if (!button) return;
+
+  const feature = button.dataset.feature;
+
+  if (feature === "Play") {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    showScreen(ivGameSection);
+  }
+
+  if (feature === "Profile") {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    ivLoadProfile();
+    showScreen(ivProfileSection);
+  }
+}, true);
+
+// Active navigation indicator.
+updateBottomNavigation = function(screen) {
+  const activeFeature =
+    screen === dashboard ? "Home" :
+    screen === studySection ? "Study" :
+    screen === ivGameSection ? "Play" :
+    screen === ivProfileSection ? "Profile" : "";
+
+  document.querySelectorAll(".bottom-nav [data-feature]")
+    .forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.feature === activeFeature
+      );
+    });
+};
+
+// ======================================
+// PROFILE DATA
+// ======================================
+
+const ivProfileKey = "introverted-user-profile";
+
+function ivGetProfile() {
+  try {
+    return JSON.parse(localStorage.getItem(ivProfileKey)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function ivLoadProfile() {
+  const profile = ivGetProfile();
+
+  document.getElementById("ivProfileName").value =
+    profile.name || "";
+
+  document.getElementById("ivProfileCourse").value =
+    profile.course || "";
+
+  document.getElementById("ivProfileYear").value =
+    profile.year || "";
+
+  document.getElementById("ivProfileBio").value =
+    profile.bio || "";
+
+  document.getElementById("ivProfileDisplayName").textContent =
+    profile.name || "Hello, Student!";
+
+  document.getElementById("ivProfileDisplayBio").textContent =
+    profile.bio || "Welcome to your profile.";
+
+  const avatar = document.getElementById("ivProfileAvatar");
+
+  if (profile.avatar) {
+    avatar.innerHTML = `<img src="${profile.avatar}" alt="Profile picture">`;
+  } else {
+    avatar.textContent = "🐱";
+  }
+
+  document.getElementById("ivProfilePoints").textContent =
+    localStorage.getItem("introverted-points") || "0";
+
+  document.getElementById("ivProfileAchievements").textContent =
+    localStorage.getItem("introverted-achievements") || "0";
+
+  document.getElementById("ivProfileQuizScore").textContent =
+    localStorage.getItem("introverted-quiz-score") || "0";
+
+  document.getElementById("ivProfileBadgeList").innerHTML =
+    Number(localStorage.getItem("introverted-achievements") || 0) > 0
+      ? "🏅 Keep collecting achievements!"
+      : "Start learning and playing to collect achievements!";
+}
+
+// Save profile.
+document.getElementById("ivSaveProfile").addEventListener("click", () => {
+  const profile = ivGetProfile();
+
+  profile.name = document.getElementById("ivProfileName").value.trim();
+  profile.course = document.getElementById("ivProfileCourse").value.trim();
+  profile.year = document.getElementById("ivProfileYear").value;
+  profile.bio = document.getElementById("ivProfileBio").value.trim();
+
+  localStorage.setItem(ivProfileKey, JSON.stringify(profile));
+
+  ivLoadProfile();
+
+  document.getElementById("ivProfileSaveMessage").textContent =
+    "Profile saved successfully! 💜";
+});
+
+// Profile picture upload.
+document.getElementById("ivAvatarUpload").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (!file || !file.type.startsWith("image/")) return;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const image = new Image();
+
+    image.onload = () => {
+      const canvas = document.createElement("canvas");
+      const maxSize = 300;
+      const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+
+      canvas.width = Math.round(image.width * scale);
+      canvas.height = Math.round(image.height * scale);
+
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+      const profile = ivGetProfile();
+      profile.avatar = canvas.toDataURL("image/jpeg", 0.75);
+
+      try {
+        localStorage.setItem(ivProfileKey, JSON.stringify(profile));
+        ivLoadProfile();
+      } catch {
+        alert("This image is too large. Please choose another picture.");
+      }
+    };
+
+    image.src = reader.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+// Load saved profile data when the app starts.
+ivLoadProfile();
+
+console.log("INTRO-VERTED Game Zone and Profile navigation connected!");
+
