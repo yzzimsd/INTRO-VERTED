@@ -16,25 +16,17 @@
 
   <!-- INTRO SCREEN -->
   <section id="intro" class="screen intro-screen">
-
     <div class="gradient-shape shape-one"></div>
     <div class="gradient-shape shape-two"></div>
     <div class="gradient-shape shape-three"></div>
-
     <div class="stars"></div>
     <div id="particles"></div>
 
     <div class="intro-content">
-
       <div class="intro-logo">I<span>V</span></div>
-
       <p class="intro-label">WELCOME TO YOUR LITTLE WORLD</p>
-
       <h1>INTRO-VERTED</h1>
-
-      <p class="tagline">
-        Your little corner to learn, play, and grow.
-      </p>
+      <p class="tagline">Your little corner to learn, play, and grow.</p>
 
       <div class="intro-divider">
         <span></span> ✦ <span></span>
@@ -43,30 +35,18 @@
       <button id="enterBtn" class="primary-btn">
         ENTER THE WORLD ✨ <span>›</span>
       </button>
-
     </div>
 
-    <button id="skipBtn" class="skip-btn">
-      Skip Intro →
-    </button>
-
+    <button id="skipBtn" class="skip-btn">Skip Intro →</button>
   </section>
-
 
   <!-- YES OR NO SCREEN -->
   <section id="confirmation" class="screen confirmation-screen hidden">
-
     <div class="confirmation-card">
-
       <div class="mini-logo">IV</div>
-
       <p class="intro-label">A LITTLE QUESTION</p>
-
       <h1>Are you ready to explore?</h1>
-
-      <p>
-        Your little world of learning, playing, and growing awaits!
-      </p>
+      <p>Your little world of learning, playing, and growing awaits!</p>
 
       <button id="yesBtn" class="primary-btn full-btn">
         Yes, let's go! ✨
@@ -75,47 +55,25 @@
       <button id="noBtn" class="guest-btn">
         No, take me back
       </button>
-
     </div>
-
   </section>
-
 
   <!-- LOGIN / SIGNUP / GUEST SCREEN -->
   <section id="welcome" class="screen welcome-screen hidden">
-
     <div class="welcome-card">
-
       <div class="mini-logo">I<span>V</span></div>
-
       <p class="intro-label">WELCOME TO YOUR SPACE</p>
-
       <h1>Ready to explore?</h1>
+      <p>Learn something new. Play a little. Grow every day.</p>
 
-      <p>
-        Learn something new. Play a little. Grow every day.
-      </p>
-
-      <button class="primary-btn full-btn" id="loginBtn">
-        Log In
-      </button>
-
-      <button class="secondary-btn full-btn" id="signupBtn">
-        Create Account
-      </button>
-
-      <button class="guest-btn" id="guestBtn">
-        Continue as Guest
-      </button>
-
+      <button class="primary-btn full-btn" id="loginBtn">Log In</button>
+      <button class="secondary-btn full-btn" id="signupBtn">Create Account</button>
+      <button class="guest-btn" id="guestBtn">Continue as Guest</button>
     </div>
-
   </section>
 
-
-
   <!-- MAIN DASHBOARD -->
-  <section id="dashboard" class="screen dashboard-screen">
+  <section id="dashboard" class="screen dashboard-screen hidden">
 
     <header class="dashboard-header">
       <div>
@@ -126,7 +84,6 @@
       <div class="mini-logo">I<span>V</span></div>
     </header>
 
-    <!-- DAILY GREETING -->
     <div class="dashboard-welcome">
       <div>
         <span>🌷 A NEW DAY, A NEW CHANCE</span>
@@ -136,7 +93,6 @@
       <div class="welcome-decoration">☁️</div>
     </div>
 
-    <!-- POINTS AND STREAK -->
     <div class="stats-grid">
       <div class="stat-card points-card">
         <span>🪙</span>
@@ -153,14 +109,12 @@
       </div>
     </div>
 
-    <!-- DAILY REMINDER -->
     <div class="daily-card">
       <span>💌 YOUR DAILY REMINDER</span>
       <h2>Small steps still move you forward.</h2>
       <p>Believe in yourself. You're doing better than you think!</p>
     </div>
 
-    <!-- FEATURE SECTION -->
     <div class="dashboard-section-title">
       <div>
         <h2>Explore your world 🌈</h2>
@@ -170,7 +124,6 @@
     </div>
 
     <div class="feature-grid">
-
       <button class="feature-card study-feature" data-feature="Study">
         <span class="feature-icon">📚</span>
         <strong>Study Corner</strong>
@@ -206,10 +159,8 @@
         <strong>My Profile</strong>
         <small>Your personal space</small>
       </button>
-
     </div>
 
-    <!-- LITTLE MOTIVATION -->
     <div class="motivation-card">
       <span>🌻</span>
       <div>
@@ -218,12 +169,11 @@
       </div>
     </div>
 
-    <!-- AI BUTTON -->
     <button id="aiButton" class="ai-float" aria-label="Open LoopAI">
       🤖
     </button>
 
-    <!-- BOTTOM NAVIGATION -->
+    <!-- DASHBOARD BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
       <button class="active" data-feature="Home">
         ⌂
@@ -246,16 +196,12 @@
         <small>Profile</small>
       </button>
     </nav>
-
   </section>
-
 
   <!-- STUDY CORNER -->
   <section id="studySection" class="screen study-screen hidden">
 
     <header class="study-header">
-      <button id="studyBackBtn" class="guest-btn">← Back</button>
-
       <div class="study-heading">
         <span>📚 YOUR LEARNING SPACE</span>
         <h1>Study Corner</h1>
@@ -263,9 +209,7 @@
       </div>
     </header>
 
-    <!-- STUDY FEATURES -->
     <div class="study-feature-grid">
-
       <button class="study-tool-card" data-study-tool="flashcards">
         <span>🗂️</span>
         <strong>Flashcards</strong>
@@ -289,10 +233,8 @@
         <strong>Study Materials</strong>
         <small>Keep your learning resources</small>
       </button>
-
     </div>
 
-    <!-- SELECTED STUDY TOOL -->
     <div id="studyWorkspace" class="study-workspace">
       <div class="study-empty-state">
         <span>🌷</span>
@@ -301,11 +243,32 @@
       </div>
     </div>
 
+    <!-- STUDY CORNER BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button data-feature="Home">
+        ⌂
+        <small>Home</small>
+      </button>
+      <button class="active" data-feature="Study">
+        ▤
+        <small>Study</small>
+      </button>
+      <button data-feature="Play">
+        ♧
+        <small>Play</small>
+      </button>
+      <button data-feature="Rewards">
+        ◇
+        <small>Rewards</small>
+      </button>
+      <button data-feature="Profile">
+        ○
+        <small>Profile</small>
+      </button>
+    </nav>
+
   </section>
 
-
-  <!-- JAVASCRIPT -->
   <script src="app.js"></script>
-
 </body>
 </html>
