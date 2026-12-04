@@ -1154,20 +1154,30 @@ body:not(.light) .study-workspace {
 }
 
 
-/* STUDY CORNER DARK MODE TEXT FIX */
 
-body:not(.light) .study-heading h1,
-body:not(.light) .study-empty-state h2,
+/* STUDY CORNER — COMPLETE DARK MODE */
+
+body:not(.light) .study-tool-card:nth-child(1) {
+  background: linear-gradient(145deg, #49375f, #30243f) !important;
+}
+
+body:not(.light) .study-tool-card:nth-child(2) {
+  background: linear-gradient(145deg, #604052, #392a42) !important;
+}
+
+body:not(.light) .study-tool-card:nth-child(3) {
+  background: linear-gradient(145deg, #354e68, #2c3049) !important;
+}
+
+body:not(.light) .study-tool-card:nth-child(4) {
+  background: linear-gradient(145deg, #315b50, #293b3b) !important;
+}
+
+body:not(.light) .study-tool-card,
 body:not(.light) .study-tool-card strong {
   color: #ffffff !important;
 }
 
-body:not(.light) .study-heading span {
-  color: #d8baff !important;
-}
-
-body:not(.light) .study-heading p,
-body:not(.light) .study-empty-state p,
 body:not(.light) .study-tool-card small {
   color: #e0d3ed !important;
 }
