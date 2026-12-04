@@ -1542,16 +1542,7 @@ console.log("INTRO-VERTED Game Zone and Profile navigation connected!");
         <button data-iv-action="replay">Play Again</button>
         <button data-iv-action="back">Back to Games</button>
       </div>`;
-  }
-}
-
-    const result = $("ivGameResult");
-    if (result) {
-      result.innerHTML = `
-        <div class="iv-win">
-          <h3>🎉 ${text}</h3>
-          <p>+10 Loop Points earned!</p>
-          <button data-iv-action="replay">Play Again</button>
+  
           <button data-iv-action="back">Back to Games</button>
         </div>`;
     }
@@ -2563,7 +2554,7 @@ console.log("INTRO-VERTED navigation fix loaded!");
 /* INTRO-VERTED SUPABASE COMMUNITY LEADERBOARD */
 (() => {
   const SUPABASE_URL = "https://evoaxscmqwgeoinmjmnz.supabase.co";
-  const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+  const SUPABASE_KEY = "sb_publishable_L2KsvOte3DxhIt2oK3v9vQ_nAfEWJNu";
 
   const board = document.getElementById("ivHomeLeaderboard");
   const message = document.getElementById("ivLeaderboardMessage");
