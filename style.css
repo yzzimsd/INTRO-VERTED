@@ -1561,3 +1561,31 @@ body:not(.light) .quiz-choice {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* INTRO-VERTED HOME SCROLL FIX */
+html,
+body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  touch-action: pan-y !important;
+}
+
+#dashboard,
+#studySection {
+  position: relative !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.dashboard-screen {
+  padding-bottom: 35px !important;
+}
+
+.bottom-nav {
+  position: static !important;
+}
