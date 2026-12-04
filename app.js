@@ -1493,15 +1493,18 @@ console.log("INTRO-VERTED Game Zone and Profile navigation connected!");
     })[c]);
 
   function addPoints(amount) {
-    points += amount;
-    store.set("points", points);
-    document.querySelectorAll("#loopPoints, .loop-points").forEach(el => {
-      el.textContent = points;
-    });
-    const stat = $("ivProfilePoints");
-    if (stat) stat.textContent = points;
-  }
+  points += amount;
+  store.set("points", points);
 
+  document.querySelectorAll("#loopPoints, .loop-points").forEach(el => {
+    el.textContent = points;
+  });
+
+  const stat = $("ivProfilePoints");
+  if (stat) stat.textContent = points;
+
+  window.ivSyncLeaderboard?.();
+}
   function gameShell(title, description, content) {
     workspace.innerHTML = `
       <div class="iv-game-panel">
