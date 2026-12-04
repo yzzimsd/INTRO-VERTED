@@ -2537,3 +2537,144 @@ document.addEventListener("click", function(event) {
 
 console.log("INTRO-VERTED navigation fix loaded!");
 
+
+/* INTRO-VERTED VOLUNTARY LEADERBOARD */
+(() => {
+  const board = document.getElementById("ivHomeLeaderboard");
+  if (!board) return;
+
+  const getPoints = () => {
+    try {
+      const stored = localStorage.getItem("iv_points");
+      if (stored !== null) return Number(JSON.parse(stored)) || 0;
+    } catch {}
+
+    return Number(localStorage.getItem("introverted-points")) || 0;
+  };
+
+  const getName = () =>
+    localStorage.getItem("introverted-nickname") || "Learner";
+
+  const getEntries = () => {
+    try {
+      return JSON.parse(localStorage.getItem("iv-shared-leaderboard") || "[]");
+    } catch {
+      return [];
+    }
+  };
+
+  const saveEntries = entries =>
+    localStorage.setItem("iv-shared-leaderboard", JSON.stringify(entries));
+
+  const render = () => {
+    const entries = getEntries();
+    const mine = {
+      name: getName(),
+      points: getPoints()
+    };
+
+    const all = [
+      ...entries.filter(e => e.name.toLowerCase() !== mine.name.toLowerCase()),
+      mine
+    ].sort((a, b) => b.points - a.points);
+
+    board.innerHTML = "";
+
+    all.forEach((player, index) => {
+      const row = document.createElement("div");
+      row.className = "leaderboard-player";
+
+      const rank = document.createElement("div");
+      rank.className = "leaderboard-rank";
+      rank.textContent = ["🥇", "🥈", "🥉"][index] || `#${index + 1}`;
+
+      const info = document.createElement("div");
+      info.className = "leaderboard-player-info";
+
+      const name = document.createElement("strong");
+      name.textContent = player.name;
+
+      const detail = document.createElement("small");
+      detail.textContent = "Rank " + (index + 1);
+
+      info.append(name, detail);
+
+      const score = document.createElement("div");
+      score.className = "leaderboard-player-score";
+      score.textContent = Number(player.points).toLocaleString() + " pts";
+
+      row.append(rank, info, score);
+      board.appendChild(row);
+    });
+  };
+
+  const message = text => {
+    document.getElementById("ivLeaderboardMessage").textContent = text;
+  };
+
+  document.getElementById("ivShareScore").addEventListener("click", () => {
+    const data = {
+      name: getName(),
+      points: getPoints()
+    };
+
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+    const field = document.getElementById("ivScoreCode");
+    field.value = code;
+    field.focus();
+    field.select();
+
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(code)
+        .then(() => message("Your score code is copied! Share it with others. 💜"))
+        .catch(() => message("Your score code is ready. Copy it above."));
+    } else {
+      message("Your score code is ready. Copy it above.");
+    }
+  });
+
+  document.getElementById("ivImportScore").addEventListener("click", () => {
+    const field = document.getElementById("ivScoreCode");
+
+    try {
+      const data = JSON.parse(decodeURIComponent(escape(atob(field.value.trim()))));
+
+      if (
+        typeof data.name !== "string" ||
+        !data.name.trim() ||
+        !Number.isFinite(data.points) ||
+        data.points < 0
+      ) throw new Error("Invalid score");
+
+      if (data.name.trim().toLowerCase() === getName().toLowerCase()) {
+        message("That's your own score!");
+        return;
+      }
+
+      const entries = getEntries().filter(
+        e => e.name.toLowerCase() !== data.name.trim().toLowerCase()
+      );
+
+      entries.push({
+        name: data.name.trim().slice(0, 24),
+        points: Math.floor(data.points)
+      });
+
+      saveEntries(entries);
+      render();
+      message("Score added to your local leaderboard! 💜");
+      field.value = "";
+    } catch {
+      message("That code is invalid. Please check and try again.");
+    }
+  });
+
+  document.getElementById("ivRefreshBoard").addEventListener("click", () => {
+    render();
+    message("Rankings refreshed!");
+  });
+
+  render();
+})();
+
+
