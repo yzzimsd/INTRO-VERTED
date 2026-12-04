@@ -5,23 +5,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#c9a6f5">
+  <meta name="description" content="INTRO-VERTED — Your little corner to learn, play, and grow.">
   <title>INTRO-VERTED | Learn. Play. Grow.</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- THEME AND SOUND CONTROLS -->
   <button id="themeToggle" class="theme-toggle" aria-label="Switch theme">☀️</button>
   <button id="soundToggle" class="sound-toggle">🔊 Sound On</button>
 
-  <!-- INTRO -->
+  <!-- INTRO SCREEN -->
   <section id="intro" class="screen intro-screen">
+
     <div class="gradient-shape shape-one"></div>
     <div class="gradient-shape shape-two"></div>
     <div class="gradient-shape shape-three"></div>
+
     <div class="stars"></div>
     <div id="particles"></div>
 
     <div class="intro-content">
+
       <div class="intro-logo">I<span>V</span></div>
 
       <p class="intro-label">WELCOME TO YOUR LITTLE WORLD</p>
@@ -39,106 +44,191 @@
       <button id="enterBtn" class="primary-btn">
         ENTER THE WORLD ✨ <span>›</span>
       </button>
+
     </div>
 
-    <button id="skipBtn" class="skip-btn">Skip Intro →</button>
-
-
-<!-- YES OR NO SCREEN -->
-<section id="confirmation" class="screen confirmation-screen hidden">
-  <div class="confirmation-card">
-    <div class="mini-logo">IV</div>
-
-    <p class="intro-label">A LITTLE QUESTION</p>
-    <h1>Are you ready to explore?</h1>
-    <p>Your little world of learning, playing, and growing awaits!</p>
-
-    <button id="yesBtn" class="primary-btn full-btn">
-      Yes, let's go! ✨
+    <button id="skipBtn" class="skip-btn">
+      Skip Intro →
     </button>
 
-    <button id="noBtn" class="guest-btn">
-      No, take me back
-    </button>
-  </div>
-</section>
-
-  <!-- ENTRY OPTIONS -->
-  <section id="welcome" class="screen welcome-screen hidden">
-    <div class="welcome-card">
-      <div class="mini-logo">I<span>V</span></div>
-      <p class="intro-label">WELCOME TO YOUR SPACE</p>
-      <h1>Ready to explore?</h1>
-      <p>Learn something new. Play a little. Grow every day.</p>
-
-      <button class="primary-btn full-btn" id="loginBtn">Log In</button>
-      <button class="secondary-btn full-btn" id="signupBtn">Create Account</button>
-      <button class="guest-btn" id="guestBtn">Continue as Guest</button>
-    </div>
   </section>
+
+
+  <!-- YES OR NO SCREEN -->
+  <section id="confirmation" class="screen confirmation-screen hidden">
+
+    <div class="confirmation-card">
+
+      <div class="mini-logo">IV</div>
+
+      <p class="intro-label">A LITTLE QUESTION</p>
+
+      <h1>Are you ready to explore?</h1>
+
+      <p>
+        Your little world of learning, playing, and growing awaits!
+      </p>
+
+      <button id="yesBtn" class="primary-btn full-btn">
+        Yes, let's go! ✨
+      </button>
+
+      <button id="noBtn" class="guest-btn">
+        No, take me back
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- LOGIN / SIGNUP / GUEST SCREEN -->
+  <section id="welcome" class="screen welcome-screen hidden">
+
+    <div class="welcome-card">
+
+      <div class="mini-logo">I<span>V</span></div>
+
+      <p class="intro-label">WELCOME TO YOUR SPACE</p>
+
+      <h1>Ready to explore?</h1>
+
+      <p>
+        Learn something new. Play a little. Grow every day.
+      </p>
+
+      <button class="primary-btn full-btn" id="loginBtn">
+        Log In
+      </button>
+
+      <button class="secondary-btn full-btn" id="signupBtn">
+        Create Account
+      </button>
+
+      <button class="guest-btn" id="guestBtn">
+        Continue as Guest
+      </button>
+
+    </div>
+
+  </section>
+
 
   <!-- MAIN DASHBOARD -->
   <section id="dashboard" class="screen dashboard-screen hidden">
+
     <header class="dashboard-header">
+
       <div>
         <p class="intro-label">YOUR PERSONAL SPACE</p>
         <h1>Hello, Learner! 💜</h1>
         <p>What would you like to do today?</p>
       </div>
+
       <div class="mini-logo">IV</div>
+
     </header>
 
+
+    <!-- DAILY REMINDER -->
     <div class="daily-card">
+
       <p>✨ YOUR DAILY REMINDER</p>
+
       <h2>Small steps still move you forward.</h2>
+
       <p>Every little effort counts. Keep learning!</p>
+
     </div>
 
-    <h2 class="section-heading">Explore INTRO-VERTED</h2>
+
+    <!-- FEATURES -->
+    <h2 class="section-heading">
+      Explore INTRO-VERTED
+    </h2>
 
     <div class="feature-grid">
+
       <button class="feature-card" data-feature="Study">
-        📚 <strong>Study</strong>
+        📚
+        <strong>Study</strong>
         <small>Notes and flashcards</small>
       </button>
 
       <button class="feature-card" data-feature="LoopAI">
-        🤖 <strong>LoopAI</strong>
+        🤖
+        <strong>LoopAI</strong>
         <small>Your AI study companion</small>
       </button>
 
       <button class="feature-card" data-feature="Play">
-        🎮 <strong>Play</strong>
+        🎮
+        <strong>Play</strong>
         <small>Games and challenges</small>
       </button>
 
       <button class="feature-card" data-feature="Rewards">
-        🪙 <strong>Rewards</strong>
+        🪙
+        <strong>Rewards</strong>
         <small>Your Loop Points</small>
       </button>
 
       <button class="feature-card" data-feature="Planner">
-        🗓️ <strong>Planner</strong>
+        🗓️
+        <strong>Planner</strong>
         <small>Organize your day</small>
       </button>
 
       <button class="feature-card" data-feature="Profile">
-        👤 <strong>Profile</strong>
+        👤
+        <strong>Profile</strong>
         <small>Your progress</small>
       </button>
+
     </div>
 
-    <button id="aiButton" class="ai-float">🤖</button>
 
+    <!-- AI BUTTON -->
+    <button id="aiButton" class="ai-float">
+      🤖
+    </button>
+
+
+    <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
-      <button class="active" data-feature="Home">⌂<small>Home</small></button>
-      <button data-feature="Study">▤<small>Study</small></button>
-      <button data-feature="Play">♧<small>Play</small></button>
-      <button data-feature="Rewards">◇<small>Rewards</small></button>
-      <button data-feature="Profile">○<small>Profile</small></button>
+
+      <button class="active" data-feature="Home">
+        ⌂
+        <small>Home</small>
+      </button>
+
+      <button data-feature="Study">
+        ▤
+        <small>Study</small>
+      </button>
+
+      <button data-feature="Play">
+        ♧
+        <small>Play</small>
+      </button>
+
+      <button data-feature="Rewards">
+        ◇
+        <small>Rewards</small>
+      </button>
+
+      <button data-feature="Profile">
+        ○
+        <small>Profile</small>
+      </button>
+
     </nav>
+
   </section>
 
+
+  <!-- JAVASCRIPT -->
   <script src="app.js"></script>
+
 </body>
 </html>
