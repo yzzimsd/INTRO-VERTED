@@ -129,10 +129,19 @@
       <span>Loop Points</span>
     </div>
 
-    <div id="ivHomeLeaderboard">
-      <p class="leaderboard-empty">
-        No shared scores yet. Be the first to participate! 💜
-      </p>
+    
+<div id="ivHomeLeaderboard">
+  <p class="leaderboard-empty">No shared scores yet. Be the first! 💜</p>
+</div>
+
+<div class="leaderboard-actions">
+  <button type="button" id="ivShareScore">Share My Score</button>
+  <button type="button" id="ivRefreshBoard">Refresh Rankings</button>
+</div>
+
+<textarea id="ivScoreCode" placeholder="Paste another player's score code here..."></textarea>
+<button type="button" id="ivImportScore">Add Shared Score</button>
+<p id="ivLeaderboardMessage" aria-live="polite"></p>
     </div>
 
     <p class="leaderboard-note">
