@@ -622,3 +622,259 @@ body:not(.light) .confirmation-card > p:not(.intro-label) {
   color: #d6c6e7;
 }
 
+
+/* =================================
+   INTRO-VERTED CUTE PASTEL DASHBOARD
+================================= */
+
+.dashboard-screen {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px 20px 125px;
+}
+
+.dashboard-header {
+  margin: 45px 0 25px;
+}
+
+.dashboard-header h1 {
+  font-size: 27px;
+  font-weight: 900;
+  margin: 5px 0;
+}
+
+.dashboard-header .intro-label {
+  margin-bottom: 8px;
+}
+
+.dashboard-header .mini-logo span {
+  color: #55a99c;
+}
+
+.dashboard-welcome {
+  position: relative;
+  overflow: hidden;
+  padding: 25px 22px;
+  border-radius: 27px;
+  background: linear-gradient(125deg,#d9b9ff,#f7c9e9,#b9eee0);
+  color: #59436e;
+  margin-bottom: 17px;
+  box-shadow: 0 9px 25px rgba(160,120,190,.12);
+}
+
+.dashboard-welcome span {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.dashboard-welcome h2 {
+  font-size: 26px;
+  margin: 9px 0;
+}
+
+.dashboard-welcome p {
+  font-size: 12px;
+  max-width: 230px;
+}
+
+.welcome-decoration {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  font-size: 65px;
+  opacity: .8;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  padding: 19px;
+  border-radius: 22px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 7px 20px rgba(100,70,130,.07);
+}
+
+.stat-card > span {
+  font-size: 25px;
+}
+
+.stat-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 900;
+  margin-top: 9px;
+  letter-spacing: .5px;
+}
+
+.stat-card h2 {
+  font-size: 28px;
+  margin: 3px 0;
+}
+
+.stat-card p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.points-card {
+  background: linear-gradient(145deg,rgba(215,177,255,.25),var(--panel));
+}
+
+.streak-card {
+  background: linear-gradient(145deg,rgba(169,234,215,.2),var(--panel));
+}
+
+.daily-card {
+  border-radius: 24px;
+  padding: 22px;
+  margin-bottom: 30px;
+}
+
+.daily-card > span {
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.dashboard-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.dashboard-section-title h2 {
+  font-size: 20px;
+}
+
+.dashboard-section-title p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.dashboard-section-title > span {
+  color: var(--primary);
+  font-size: 27px;
+}
+
+.feature-grid {
+  gap: 14px;
+}
+
+.feature-card {
+  min-height: 145px;
+  padding: 18px;
+  border-radius: 24px;
+  box-shadow: 0 7px 20px rgba(100,70,130,.06);
+}
+
+.feature-icon {
+  font-size: 29px;
+}
+
+.study-feature {
+  background: linear-gradient(145deg,rgba(204,177,255,.3),var(--panel));
+}
+
+.ai-feature {
+  background: linear-gradient(145deg,rgba(172,220,255,.25),var(--panel));
+}
+
+.play-feature {
+  background: linear-gradient(145deg,rgba(255,194,220,.25),var(--panel));
+}
+
+.reward-feature {
+  background: linear-gradient(145deg,rgba(255,220,163,.22),var(--panel));
+}
+
+.planner-feature {
+  background: linear-gradient(145deg,rgba(169,234,215,.22),var(--panel));
+}
+
+.profile-feature {
+  background: linear-gradient(145deg,rgba(226,199,255,.25),var(--panel));
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+}
+
+.motivation-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 19px;
+  margin-top: 25px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--panel);
+}
+
+.motivation-card > span {
+  font-size: 32px;
+}
+
+.motivation-card strong {
+  font-size: 14px;
+}
+
+.motivation-card p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.ai-float {
+  z-index: 9;
+  bottom: 90px;
+}
+
+.bottom-nav {
+  padding-top: 13px;
+  box-shadow: 0 -5px 20px rgba(80,50,110,.06);
+}
+
+.bottom-nav button {
+  min-width: 48px;
+}
+
+.bottom-nav button.active {
+  font-weight: 900;
+}
+
+body:not(.light) .dashboard-welcome {
+  background: linear-gradient(125deg,#59436f,#65465f,#315e57);
+  color: #fff3ff;
+}
+
+body:not(.light) .daily-card {
+  background: linear-gradient(120deg,#59436f,#65465f,#315e57);
+  color: #fff3ff;
+}
+
+@media(max-width:380px) {
+  .dashboard-screen {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .feature-card {
+    padding: 14px;
+    min-height: 135px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 23px;
+  }
+}
+
