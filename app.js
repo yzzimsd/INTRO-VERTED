@@ -1385,3 +1385,1109 @@ ivLoadProfile();
 
 console.log("INTRO-VERTED Game Zone and Profile navigation connected!");
 
+
+/* =========================================================
+   INTRO-VERTED — COMPLETE GAME ZONE + PROFILE ADD-ON
+   Paste at the VERY BOTTOM of app.js
+========================================================= */
+(() => {
+  "use strict";
+
+  const gameSection = document.getElementById("gameSection");
+  const profileSection = document.getElementById("profileSection");
+  const workspace = document.getElementById("ivGameWorkspace");
+
+  if (!gameSection || !workspace) {
+    console.warn("INTRO-VERTED: Game Zone HTML sections not found.");
+    return;
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(key, fallback) {
+      try {
+        const value = localStorage.getItem("iv_" + key);
+        return value === null ? fallback : JSON.parse(value);
+      } catch {
+        return fallback;
+      }
+    },
+    set(key, value) {
+      localStorage.setItem("iv_" + key, JSON.stringify(value));
+    }
+  };
+
+  let currentGame = "";
+  let state = {};
+  let points = store.get("points", 0);
+
+  const words = [
+    "COMPUTER", "KEYBOARD", "INTERNET", "PROGRAM",
+    "DATABASE", "SOFTWARE", "HARDWARE", "NETWORK",
+    "MONITOR", "BROWSER", "VARIABLE", "FUNCTION"
+  ];
+
+  const terms = [
+    { word: "CPU", clue: "The brain of the computer.", choices: ["CPU", "RAM", "USB", "GPU"] },
+    { word: "RAM", clue: "Temporary memory used while programs run.", choices: ["ROM", "RAM", "SSD", "CPU"] },
+    { word: "HTML", clue: "The language used to structure web pages.", choices: ["CSS", "Python", "HTML", "SQL"] },
+    { word: "CSS", clue: "Used to style and design web pages.", choices: ["CSS", "HTML", "Java", "PHP"] },
+    { word: "URL", clue: "The address of a webpage.", choices: ["USB", "URL", "CPU", "LAN"] },
+    { word: "DATABASE", clue: "An organized collection of information.", choices: ["Browser", "Database", "Monitor", "Keyboard"] },
+    { word: "ALGORITHM", clue: "A step-by-step procedure for solving a problem.", choices: ["Algorithm", "Hardware", "Network", "Pixel"] }
+  ];
+
+  const mysteries = [
+    {
+      title: "The Missing Project",
+      story: "A group project file disappeared from the classroom computer. Four students were nearby.",
+      clues: [
+        "Alex was printing a document.",
+        "Jamie was working on a presentation.",
+        "Sam was organizing the USB drives.",
+        "Taylor was outside the room."
+      ],
+      question: "The computer log shows the file was moved using a USB drive. Who is the most likely person?",
+      answer: "Sam",
+      options: ["Alex", "Jamie", "Sam", "Taylor"]
+    },
+    {
+      title: "The Classroom Mystery",
+      story: "A classroom's digital presentation was changed before the event.",
+      clues: [
+        "Mika was checking the projector.",
+        "Noah was editing slides.",
+        "Riley was arranging chairs.",
+        "Casey was preparing the speakers."
+      ],
+      question: "The edit history shows the change came from the slide editor. Who is the most likely person?",
+      answer: "Noah",
+      options: ["Mika", "Noah", "Riley", "Casey"]
+    }
+  ];
+
+  const escapeHTML = (value) =>
+    String(value).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;",
+      '"': "&quot;", "'": "&#039;"
+    })[c]);
+
+  function addPoints(amount) {
+    points += amount;
+    store.set("points", points);
+    document.querySelectorAll("#loopPoints, .loop-points").forEach(el => {
+      el.textContent = points;
+    });
+    const stat = $("ivProfilePoints");
+    if (stat) stat.textContent = points;
+  }
+
+  function gameShell(title, description, content) {
+    workspace.innerHTML = `
+      <div class="iv-game-panel">
+        <button class="iv-back" data-iv-action="back">← Game Zone</button>
+        <h2>${title}</h2>
+        <p class="iv-game-description">${description}</p>
+        <div class="iv-game-content">${content}</div>
+      </div>`;
+    workspace.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function message(text, success = false) {
+    const el = $("ivGameMessage");
+    if (el) {
+      el.textContent = text;
+      el.className = success ? "iv-message success" : "iv-message";
+    }
+  }
+
+  function finishGame(text = "Great job!") {
+    addPoints(10);
+    state.finished = true;
+    const result = $("ivGameResult");
+    if (result) {
+      result.innerHTML = `
+        <div class="iv-win">
+          <h3>🎉 ${text}</h3>
+          <p>+10 Loop Points earned!</p>
+          <button data-iv-action="replay">Play Again</button>
+          <button data-iv-action="back">Back to Games</button>
+        </div>`;
+    }
+  }
+
+  function showGame(id) {
+    currentGame = id;
+    state = {};
+
+    const names = {
+      spy: "🕵️ Who Is the Spy?",
+      killer: "🔎 Who Is the Killer?",
+      blockblast: "🧱 Block Blast",
+      rubik: "🌈 Rubik's Cube Challenge",
+      findcat: "🐈 Find the Cat",
+      crossword: "📝 Crossword Puzzle",
+      scramble: "🔤 Word Scramble",
+      memory: "🧠 Memory Match",
+      math: "➗ Math Challenge",
+      terms: "💻 Guess the Computer Term",
+      daily: "⭐ Daily Challenge"
+    };
+
+    const descriptions = {
+      spy: "Pass the device around and find the secret spy.",
+      killer: "Solve a harmless classroom mystery using the clues.",
+      blockblast: "Place blocks, complete lines, and clear the board.",
+      rubik: "Arrange the colored tiles into the correct order.",
+      findcat: "Find the hidden calico cat!",
+      crossword: "Answer the clues to complete the mini puzzle.",
+      scramble: "Unscramble the letters to reveal the word.",
+      memory: "Find all matching pairs.",
+      math: "Solve the equations before you run out of chances.",
+      terms: "Test your knowledge of computer terminology.",
+      daily: "Complete today's three-question challenge."
+    };
+
+    const renderers = {
+      spy: renderSpy,
+      killer: renderKiller,
+      blockblast: renderBlockBlast,
+      rubik: renderRubik,
+      findcat: renderFindCat,
+      crossword: renderCrossword,
+      scramble: renderScramble,
+      memory: renderMemory,
+      math: renderMath,
+      terms: renderTerms,
+      daily: renderDaily
+    };
+
+    if (!renderers[id]) return;
+    renderers[id](names[id], descriptions[id]);
+  }
+
+  /* WHO IS THE SPY */
+  function renderSpy(title, desc) {
+    gameShell(title, desc, `
+      <p>How many players?</p>
+      <select id="ivSpyPlayers">
+        ${[3,4,5,6,7,8,9,10].map(n => `<option>${n}</option>`).join("")}
+      </select>
+      <button data-iv-action="spyStart">Start Round</button>
+      <div id="ivSpyArea"></div>`);
+  }
+
+  function spyStart() {
+    const count = Number($("ivSpyPlayers").value);
+    const secret = words[Math.floor(Math.random() * words.length)];
+    const spy = Math.floor(Math.random() * count);
+    state.spy = { count, secret, spy, shown: 0, votes: [] };
+
+    $("ivSpyArea").innerHTML = `
+      <h3>Player 1</h3>
+      <p>Pass the device to each player privately.</p>
+      <button data-iv-action="spyReveal">Reveal My Role</button>
+      <div id="ivSpyReveal"></div>`;
+  }
+
+  function spyReveal() {
+    const s = state.spy;
+    if (!s) return;
+    const area = $("ivSpyReveal");
+
+    if (s.shown >= s.count) {
+      spyVote();
+      return;
+    }
+
+    const isSpy = s.shown === s.spy;
+    area.innerHTML = `
+      <div class="iv-secret">
+        <h3>Player ${s.shown + 1}</h3>
+        <p>${isSpy ? "🕵️ YOU ARE THE SPY!" : "Your secret word is:"}</p>
+        <h2>${isSpy ? "Find the secret word!" : escapeHTML(s.secret)}</h2>
+        <p>Remember your role. Don't let others see!</p>
+        <button data-iv-action="spyNext">Hide & Pass Device</button>
+      </div>`;
+  }
+
+  function spyNext() {
+    state.spy.shown++;
+    if (state.spy.shown >= state.spy.count) {
+      spyVote();
+      return;
+    }
+    $("ivSpyReveal").innerHTML = `
+      <h3>Player ${state.spy.shown + 1}</h3>
+      <button data-iv-action="spyReveal">Reveal My Role</button>`;
+  }
+
+  function spyVote() {
+    const s = state.spy;
+    $("ivSpyArea").innerHTML = `
+      <h3>Discussion Time!</h3>
+      <p>Everyone discuss and vote on who you think the spy is.</p>
+      <label>Who was the spy?</label>
+      <select id="ivSpyGuess">
+        ${Array.from({ length: s.count }, (_, i) =>
+          `<option value="${i}">Player ${i + 1}</option>`).join("")}
+      </select>
+      <button data-iv-action="spyCheck">Reveal Answer</button>
+      <div id="ivSpyResult"></div>`;
+  }
+
+  function spyCheck() {
+    const guess = Number($("ivSpyGuess").value);
+    const spy = state.spy.spy;
+    $("ivSpyResult").innerHTML = `
+      <h3>${guess === spy ? "Correct! You found the spy!" : "The spy escaped!"}</h3>
+      <p>The spy was Player ${spy + 1}.</p>
+      <p>Secret word: <b>${escapeHTML(state.spy.secret)}</b></p>
+      <button data-iv-action="replay">Play Again</button>`;
+    if (guess === spy) addPoints(10);
+  }
+
+  /* WHO IS THE KILLER — NON-GRAPHIC MYSTERY GAME */
+  function renderKiller(title, desc) {
+    const mystery = mysteries[Math.floor(Math.random() * mysteries.length)];
+    state.mystery = mystery;
+    gameShell(title, desc, `
+      <div class="iv-mystery">
+        <h3>${mystery.title}</h3>
+        <p>${mystery.story}</p>
+        <h4>Clues</h4>
+        <ul>${mystery.clues.map(c => `<li>${c}</li>`).join("")}</ul>
+        <p><b>${mystery.question}</b></p>
+        <div class="iv-options">
+          ${mystery.options.map(o =>
+            `<button data-iv-action="killerGuess" data-answer="${o}">${o}</button>`
+          ).join("")}
+        </div>
+        <div id="ivGameResult"></div>
+      </div>`);
+  }
+
+  function killerGuess(answer) {
+    const correct = answer === state.mystery.answer;
+    $("ivGameResult").innerHTML = `
+      <h3>${correct ? "🎉 Mystery solved!" : "Not quite!"}</h3>
+      <p>The most likely answer is <b>${state.mystery.answer}</b>.</p>
+      <button data-iv-action="replay">Try Another Mystery</button>`;
+    if (correct) addPoints(10);
+  }
+
+  /* BLOCK BLAST */
+  const shapes = [
+    [[0,0]],
+    [[0,0],[0,1]],
+    [[0,0],[1,0]],
+    [[0,0],[0,1],[1,0]],
+    [[0,0],[0,1],[0,2]],
+    [[0,0],[1,0],[1,1]]
+  ];
+
+  function renderBlockBlast(title, desc) {
+    state.board = Array.from({ length: 8 }, () => Array(8).fill(0));
+    state.shape = shapes[0];
+    state.score = 0;
+    gameShell(title, desc, `
+      <h3>Score: <span id="ivBlockScore">0</span></h3>
+      <div id="ivBlockBoard" class="iv-block-board"></div>
+      <p>Select a block shape:</p>
+      <div class="iv-shapes">
+        ${shapes.map((s, i) =>
+          `<button data-iv-action="blockShape" data-index="${i}">${s.map(() => "🟪").join("")}</button>`
+        ).join("")}
+      </div>
+      <p>Tap a starting square to place your selected shape.</p>
+      <div id="ivGameMessage" class="iv-message"></div>
+      <div id="ivGameResult"></div>`);
+    drawBlockBoard();
+  }
+
+  function drawBlockBoard() {
+    const board = $("ivBlockBoard");
+    if (!board) return;
+    board.innerHTML = state.board.flatMap((row, r) =>
+      row.map((cell, c) =>
+        `<button class="iv-block-cell ${cell ? "filled" : ""}"
+          data-iv-action="blockPlace" data-r="${r}" data-c="${c}"></button>`
+      )
+    ).join("");
+  }
+
+  function blockPlace(r, c) {
+    const shape = state.shape;
+    const cells = shape.map(([y,x]) => [r+y,c+x]);
+    if (cells.some(([y,x]) =>
+      y >= 8 || x >= 8 || state.board[y][x]
+    )) {
+      message("That block won't fit there. Try another spot!");
+      return;
+    }
+
+    cells.forEach(([y,x]) => state.board[y][x] = 1);
+
+    let rows = [];
+    let cols = [];
+
+    for (let y = 0; y < 8; y++) {
+      if (state.board[y].every(Boolean)) rows.push(y);
+    }
+    for (let x = 0; x < 8; x++) {
+      if (state.board.every(row => row[x])) cols.push(x);
+    }
+
+    rows.forEach(y => state.board[y].fill(0));
+    cols.forEach(x => state.board.forEach(row => row[x] = 0));
+
+    state.score += cells.length * 5 + (rows.length + cols.length) * 20;
+    $("ivBlockScore").textContent = state.score;
+    drawBlockBoard();
+    message("Nice placement!");
+
+    if (state.board.every(row => row.every(Boolean))) {
+      $("ivGameResult").innerHTML = `<h3>Board full!</h3><p>Final score: ${state.score}</p><button data-iv-action="replay">Play Again</button>`;
+    }
+  }
+
+  /* RUBIK TILE CHALLENGE */
+  function renderRubik(title, desc) {
+    const colors = ["🟥","🟧","🟨","🟩","🟦","🟪","⬜","⬛","⭐"];
+    state.tiles = colors.slice();
+    state.moves = 0;
+    for (let i = 0; i < 80; i++) {
+      const a = Math.floor(Math.random() * 9);
+      const b = Math.floor(Math.random() * 9);
+      [state.tiles[a], state.tiles[b]] = [state.tiles[b], state.tiles[a]];
+    }
+    gameShell(title, desc, `
+      <p>Tap two tiles to swap them. Arrange them in the original order.</p>
+      <p>Moves: <span id="ivRubikMoves">0</span></p>
+      <div id="ivRubikBoard" class="iv-rubik-board"></div>
+      <div id="ivGameMessage" class="iv-message"></div>
+      <div id="ivGameResult"></div>`);
+    drawRubik();
+  }
+
+  function drawRubik() {
+    $("ivRubikBoard").innerHTML = state.tiles.map((tile, i) =>
+      `<button class="iv-rubik-tile" data-iv-action="rubikTile" data-index="${i}">${tile}</button>`
+    ).join("");
+  }
+
+  function rubikTile(index) {
+    if (state.first === undefined) {
+      state.first = index;
+      drawRubik();
+      const btn = $("ivRubikBoard").children[index];
+      if (btn) btn.classList.add("selected");
+      return;
+    }
+    const first = state.first;
+    [state.tiles[first], state.tiles[index]] = [state.tiles[index], state.tiles[first]];
+    state.first = undefined;
+    state.moves++;
+    $("ivRubikMoves").textContent = state.moves;
+    drawRubik();
+    if (state.tiles.join("") === ["🟥","🟧","🟨","🟩","🟦","🟪","⬜","⬛","⭐"].join("")) {
+      finishGame("Tiles arranged!");
+    }
+  }
+
+  /* FIND THE CAT */
+  function renderFindCat(title, desc) {
+    state.cat = Math.floor(Math.random() * 25);
+    state.guesses = 0;
+    state.found = false;
+    gameShell(title, desc, `
+      <p>Tap a square to find the hidden calico cat. You have 8 tries!</p>
+      <p>Attempts left: <span id="ivCatTries">8</span></p>
+      <div id="ivCatBoard" class="iv-cat-board">
+        ${Array.from({ length: 25 }, (_, i) =>
+          `<button data-iv-action="catGuess" data-index="${i}">?</button>`
+        ).join("")}
+      </div>
+      <div id="ivGameMessage" class="iv-message"></div>
+      <div id="ivGameResult"></div>`);
+  }
+
+  function catGuess(index) {
+    if (state.found || state.guesses >= 8) return;
+    const button = $("ivCatBoard").children[index];
+    state.guesses++;
+    if (index === state.cat) {
+      button.textContent = "🐈";
+      state.found = true;
+      finishGame("You found the calico cat!");
+    } else {
+      button.textContent = "·";
+      button.disabled = true;
+      const distance = Math.abs(Math.floor(index / 5) - Math.floor(state.cat / 5)) +
+        Math.abs(index % 5 - state.cat % 5);
+      message(distance <= 2 ? "Warm! You're close!" : "Cold! Try another square.");
+      $("ivCatTries").textContent = 8 - state.guesses;
+      if (state.guesses >= 8) {
+        $("ivGameResult").innerHTML = `<p>The cat was hiding in square ${state.cat + 1} 🐈</p><button data-iv-action="replay">Try Again</button>`;
+      }
+    }
+  }
+
+  /* CROSSWORD */
+  function renderCrossword(title, desc) {
+    const clues = [
+      ["A device used to type letters", "KEYBOARD"],
+      ["The brain of a computer", "CPU"],
+      ["A worldwide network", "INTERNET"],
+      ["A language used to style websites", "CSS"],
+      ["A set of instructions for a computer", "PROGRAM"]
+    ];
+    state.crossword = clues;
+    gameShell(title, desc, `
+      <p>Type your answers in the boxes. Spelling matters!</p>
+      ${clues.map((c,i) => `
+        <label>${i+1}. ${c[0]}</label>
+        <input class="iv-crossword-input" id="ivCross${i}" placeholder="Your answer">
+      `).join("")}
+      <button data-iv-action="crossCheck">Check Answers</button>
+      <div id="ivGameMessage" class="iv-message"></div>
+      <div id="ivGameResult"></div>`);
+  }
+
+  function crossCheck() {
+    let correct = 0;
+    state.crossword.forEach((item, i) => {
+      if ($("ivCross" + i).value.trim().toUpperCase() === item[1]) correct++;
+    });
+    message(`${correct} out of 5 correct.`);
+    if (correct === 5) finishGame("Crossword completed!");
+  }
+
+  /* WORD SCRAMBLE */
+  function renderScramble(title, desc) {
+    state.word = words[Math.floor(Math.random() * words.length)];
+    state.scramble = state.word.split("").sort(() => Math.random() - .5).join("");
+    if (state.scramble === state.word) {
+      state.scramble = state.word.slice(1) + state.word[0];
+    }
+    gameShell(title, desc, `
+      <h2 class="iv-scrambled">${state.scramble}</h2>
+      <input id="ivScrambleAnswer" placeholder="Type the correct word">
+      <button data-iv-action="scrambleCheck">Submit Answer</button>
+      <div id="ivGameMessage" class="iv-message"></div>
+      <div id="ivGameResult"></div>`);
+  }
+
+  function scrambleCheck() {
+    const answer = $("ivScrambleAnswer").value.trim().toUpperCase();
+    if (answer === state.word) finishGame("Correct word!");
+    else message("Not quite. Try again!");
+  }
+
+  /* MEMORY MATCH */
+  function renderMemory(title, desc) {
+    const icons = ["🐱","🌸","🍓","⭐","🌙","🦋","🍀","🎀"];
+    state.memory = [...icons, ...icons].sort(() => Math.random() - .5);
+    state.open = [];
+    state.matched = [];
+    state.moves = 0;
+    gameShell(title, desc, `
+      <p>Find all 8 matching pairs.</p>
+      <p>Moves: <span id="ivMemoryMoves">0</span></p>
+      <div id="ivMemoryBoard" class="iv-memory-board"></div>
+      <div id="ivGameResult"></div>`);
+    drawMemory();
+  }
+
+  function drawMemory() {
+    $("ivMemoryBoard").innerHTML = state.memory.map((item, i) => `
+      <button class="iv-memory-card" data-iv-action="memoryFlip" data-index="${i}">
+        ${state.matched.includes(i) || state.open.includes(i) ? item : "?"}
+      </button>`).join("");
+  }
+
+  function memoryFlip(index) {
+    if (state.open.includes(index) || state.matched.includes(index) || state.open.length >= 2) return;
+    state.open.push(index);
+    drawMemory();
+
+    if (state.open.length === 2) {
+      state.moves++;
+      $("ivMemoryMoves").textContent = state.moves;
+      const [a,b] = state.open;
+      if (state.memory[a] === state.memory[b]) {
+        state.matched.push(a,b);
+        state.open = [];
+        drawMemory();
+        if (state.matched.length === 16) finishGame("All pairs matched!");
+      } else {
+        setTimeout(() => {
+          state.open = [];
+          drawMemory();
+        }, 700);
+      }
+    }
+  }
+
+  /* MATH CHALLENGE */
+  function renderMath(title, desc) {
+    state.score = 0;
+    state.question = 0;
+    state.total = 5;
+    mathQuestion(title, desc);
+  }
+
+  function mathQuestion(title, desc) {
+    if (state.question >= state.total) {
+      gameShell(title, desc, `
+        <h3>Challenge complete!</h3>
+        <p>Your score: ${state.score}/5</p>
+        <button data-iv-action="replay">Play Again</button>`);
+      if (state.score >= 3) addPoints(10);
+      return;
+    }
+    const a = Math.floor(Math.random() * 20) + 1;
+    const b = Math.floor(Math.random() * 10) + 1;
+    const ops = ["+", "-", "×"];
+    const op = ops[Math.floor(Math.random() * ops.length)];
+    const answer = op === "+" ? a+b : op === "-" ? a-b : a*b;
+    state.answer = answer;
+    gameShell(title, desc, `
+      <p>Question ${state.question + 1} of 5</p>
+      <h2>${a} ${op} ${b} = ?</h2>
+      <input type="number" id="ivMathAnswer" placeholder="Your answer">
+      <button data-iv-action="mathCheck">Submit</button>
+      <div id="ivGameMessage" class="iv-message"></div>`);
+  }
+
+  function mathCheck() {
+    const correct = Number($("ivMathAnswer").value) === state.answer;
+    if (correct) {
+      state.score++;
+      message("Correct! ⭐", true);
+    } else {
+      message("The correct answer was " + state.answer);
+    }
+    state.question++;
+    setTimeout(() => mathQuestion("➗ Math Challenge", "Solve five questions!"), 650);
+
+
+
+  }
+
+  /* GUESS THE COMPUTER TERM */
+  function renderTerms(title, desc) {
+    state.termIndex = Math.floor(Math.random() * terms.length);
+    const item = terms[state.termIndex];
+
+    gameShell(title, desc, `
+      <h3>What term matches this description?</h3>
+      <p class="iv-term-clue">${item.clue}</p>
+      <div class="iv-options">
+        ${item.choices.map(choice =>
+          `<button data-iv-action="termGuess" data-answer="${choice}">${choice}</button>`
+        ).join("")}
+      </div>
+      <div id="ivGameResult"></div>`);
+  }
+
+  function termGuess(answer) {
+    const correct = answer === terms[state.termIndex].word;
+
+    $("ivGameResult").innerHTML = `
+      <h3>${correct ? "Correct! 💻" : "Good try!"}</h3>
+      <p>Answer: ${terms[state.termIndex].word}</p>
+      <button data-iv-action="replay">Next Question</button>`;
+
+    if (correct) addPoints(5);
+  }
+
+  /* DAILY CHALLENGE */
+  function renderDaily(title, desc) {
+    const dailyQuestions = [
+      {
+        q: "What does CPU stand for?",
+        a: ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility"],
+        correct: 0
+      },
+      {
+        q: "Which one is used to style a webpage?",
+        a: ["HTML", "CSS", "SQL"],
+        correct: 1
+      },
+      {
+        q: "What is 12 × 3?",
+        a: ["36", "32", "39"],
+        correct: 0
+      }
+    ];
+
+    state.daily = dailyQuestions;
+    state.dailyIndex = 0;
+    state.dailyScore = 0;
+
+    dailyQuestion(title, desc);
+  }
+
+  function dailyQuestion(title, desc) {
+    const i = state.dailyIndex;
+
+    if (i >= 3) {
+      gameShell(title, desc, `
+        <h3>Daily Challenge complete!</h3>
+        <p>You got ${state.dailyScore}/3 correct.</p>
+        <button data-iv-action="replay">Play Again</button>`);
+
+      if (state.dailyScore === 3) addPoints(15);
+      return;
+    }
+
+    const q = state.daily[i];
+
+    gameShell(title, desc, `
+      <p>Question ${i + 1} of 3</p>
+      <h3>${q.q}</h3>
+      <div class="iv-options">
+        ${q.a.map((a,n) =>
+          `<button data-iv-action="dailyGuess" data-index="${n}">${a}</button>`
+        ).join("")}
+      </div>
+      <div id="ivGameMessage" class="iv-message"></div>`);
+  }
+
+  /* GAME BUTTON HANDLER */
+  workspace.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-iv-action]");
+    if (!button) return;
+
+    const action = button.dataset.ivAction;
+    const answer = button.dataset.answer;
+    const index = Number(button.dataset.index);
+
+    if (action === "back") {
+      workspace.innerHTML = "";
+      gameSection.scrollIntoView({ behavior: "smooth" });
+    }
+
+    if (action === "replay") showGame(currentGame);
+    if (action === "spyStart") spyStart();
+    if (action === "spyReveal") spyReveal();
+    if (action === "spyNext") spyNext();
+    if (action === "spyCheck") spyCheck();
+    if (action === "killerGuess") killerGuess(answer);
+
+    if (action === "blockShape") {
+      state.shape = shapes[index];
+      message("Shape selected!");
+    }
+
+    if (action === "blockPlace") {
+      blockPlace(Number(button.dataset.r), Number(button.dataset.c));
+    }
+
+    if (action === "rubikTile") rubikTile(index);
+    if (action === "catGuess") catGuess(index);
+    if (action === "crossCheck") crossCheck();
+    if (action === "scrambleCheck") scrambleCheck();
+    if (action === "memoryFlip") memoryFlip(index);
+    if (action === "mathCheck") mathCheck();
+    if (action === "termGuess") termGuess(answer);
+
+    if (action === "dailyGuess") {
+      if (index === state.daily[state.dailyIndex].correct) {
+        state.dailyScore++;
+        message("Correct! ⭐", true);
+      } else {
+        message("Good try!");
+      }
+
+      state.dailyIndex++;
+
+      setTimeout(() => {
+        dailyQuestion("⭐ Daily Challenge", "Complete today's challenge.");
+      }, 600);
+    }
+  });
+
+  /* OPEN GAMES FROM GAME CARDS */
+  gameSection.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-iv-game]");
+    if (!card) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    showGame(card.dataset.ivGame);
+  });
+
+  /* GAME ZONE + PROFILE NAVIGATION */
+  function openSection(section) {
+    if (!section) return;
+
+    document.querySelectorAll(
+      "#intro, #confirmation, #welcome, #dashboard, #studySection, #gameSection, #profileSection"
+    ).forEach(el => {
+      if (el) el.style.display = "none";
+    });
+
+    section.style.display = "block";
+    section.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    document.querySelectorAll(
+      ".bottom-nav button, .bottom-nav [data-feature]"
+    ).forEach(btn => btn.classList.remove("active"));
+  }
+
+  document.addEventListener("click", (event) => {
+    const feature = event.target.closest("[data-feature]");
+    if (!feature) return;
+
+    const name = feature.dataset.feature;
+
+    if (name === "Play") {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      openSection(gameSection);
+    }
+
+    if (name === "Profile" && profileSection) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      openSection(profileSection);
+      updateProfileStats();
+    }
+  }, true);
+
+  /* PROFILE — LOCAL DEVICE STORAGE */
+  function buildProfile() {
+    if (!profileSection || $("ivProfilePanel")) return;
+
+    const saved = store.get("profile", {});
+    const panel = document.createElement("div");
+
+    panel.id = "ivProfilePanel";
+    panel.className = "iv-profile-panel";
+
+    panel.innerHTML = `
+      <div class="iv-profile-card">
+        <h2>🌷 My Profile</h2>
+
+        <div class="iv-avatar-wrap">
+          <img id="ivProfileAvatar" alt="Profile picture"
+            src="${saved.avatar || ""}"
+            style="${saved.avatar ? "" : "display:none"}">
+
+          <div id="ivAvatarPlaceholder"
+            ${saved.avatar ? 'style="display:none"' : ""}>🐱</div>
+        </div>
+
+        <label>Choose profile picture</label>
+        <input type="file" id="ivNewAvatar" accept="image/*">
+
+        <label>Your name</label>
+        <input id="ivName" maxlength="40"
+          placeholder="Enter your name"
+          value="${escapeHTML(saved.name || "")}">
+
+        <label>Course</label>
+        <input id="ivCourse" maxlength="60"
+          placeholder="e.g. BSIT"
+          value="${escapeHTML(saved.course || "")}">
+
+        <label>Year level</label>
+        <select id="ivYear">
+          ${["First Year","Second Year","Third Year","Fourth Year"].map(y =>
+            `<option ${saved.year === y ? "selected" : ""}>${y}</option>`
+          ).join("")}
+        </select>
+
+        <label>About me</label>
+        <textarea id="ivBio" maxlength="180"
+          placeholder="Write something about yourself...">${escapeHTML(saved.bio || "")}</textarea>
+
+        <button id="ivSaveProfile">Save Profile</button>
+        <p id="ivProfileMessage"></p>
+      </div>
+
+      <div class="iv-profile-card">
+        <h3>🏆 My Progress</h3>
+        <p>Loop Points: <b id="ivProfilePoints">${points}</b></p>
+        <p>Keep learning, playing, and growing!</p>
+      </div>`;
+
+    profileSection.appendChild(panel);
+
+    $("ivNewAvatar").addEventListener("change", event => {
+      const file = event.target.files[0];
+
+      if (!file || !file.type.startsWith("image/")) return;
+
+      if (file.size > 3 * 1024 * 1024) {
+        $("ivProfileMessage").textContent =
+          "Please choose an image smaller than 3 MB.";
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        const img = $("ivProfileAvatar");
+        img.src = reader.result;
+        img.style.display = "block";
+        $("ivAvatarPlaceholder").style.display = "none";
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    $("ivSaveProfile").addEventListener("click", () => {
+      const img = $("ivProfileAvatar");
+
+      const profile = {
+        name: $("ivName").value.trim(),
+        course: $("ivCourse").value.trim(),
+        year: $("ivYear").value,
+        bio: $("ivBio").value.trim(),
+        avatar: img.style.display === "none" ? "" : img.src
+      };
+
+      store.set("profile", profile);
+
+      $("ivProfileMessage").textContent =
+        "Profile saved on this device! 💜";
+    });
+  }
+
+  function updateProfileStats() {
+    const el = $("ivProfilePoints");
+    if (el) el.textContent = points;
+  }
+
+  /* GAME ZONE DESIGN */
+  const style = document.createElement("style");
+
+  style.textContent = `
+    .iv-game-panel,
+    .iv-profile-card {
+      background:var(--panel, #29203a);
+      color:var(--text, #fff);
+      border:1px solid rgba(190,160,230,.25);
+      border-radius:22px;
+      padding:20px;
+      margin:16px 0;
+      box-shadow:0 8px 25px rgba(0,0,0,.12);
+    }
+
+    .iv-game-panel h2,
+    .iv-profile-card h2 {
+      margin-top:8px;
+    }
+
+    .iv-game-description {
+      opacity:.8;
+    }
+
+    .iv-game-panel button,
+    .iv-profile-panel button {
+      border:0;
+      border-radius:13px;
+      padding:11px 16px;
+      margin:5px;
+      background:#c9a6f5;
+      color:#281c39;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .iv-game-panel input,
+    .iv-game-panel select,
+    .iv-profile-panel input,
+    .iv-profile-panel select,
+    .iv-profile-panel textarea {
+      width:100%;
+      box-sizing:border-box;
+      padding:12px;
+      margin:7px 0 14px;
+      border-radius:12px;
+      border:1px solid #c9a6f5;
+      background:rgba(255,255,255,.9);
+      color:#241a32;
+      font:inherit;
+    }
+
+    .iv-game-panel label,
+    .iv-profile-panel label {
+      display:block;
+      font-weight:800;
+      margin-top:10px;
+    }
+
+    .iv-back {
+      background:#e5d8f7!important;
+    }
+
+    .iv-secret,
+    .iv-win {
+      background:rgba(201,166,245,.15);
+      border-radius:16px;
+      padding:18px;
+      margin-top:15px;
+      text-align:center;
+    }
+
+    .iv-options {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px;
+    }
+
+    .iv-options button {
+      margin:0;
+      min-height:48px;
+    }
+
+    .iv-message {
+      margin:12px 0;
+      font-weight:800;
+    }
+
+    .iv-message.success {
+      color:#55bd91;
+    }
+
+    .iv-block-board {
+      display:grid;
+      grid-template-columns:repeat(8,1fr);
+      gap:4px;
+      max-width:340px;
+      margin:15px auto;
+      background:#8b78a5;
+      padding:6px;
+      border-radius:12px;
+    }
+
+    .iv-block-cell {
+      aspect-ratio:1;
+      border-radius:5px!important;
+      padding:0!important;
+      margin:0!important;
+      background:#eee5fa!important;
+    }
+
+    .iv-block-cell.filled {
+      background:#9c77d0!important;
+    }
+
+    .iv-shapes {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .iv-rubik-board {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:7px;
+      max-width:280px;
+      margin:20px auto;
+    }
+
+    .iv-rubik-tile {
+      font-size:30px;
+      aspect-ratio:1;
+      padding:5px!important;
+    }
+
+    .iv-rubik-tile.selected {
+      outline:3px solid #55bd91;
+    }
+
+    .iv-cat-board {
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:6px;
+      max-width:340px;
+      margin:18px auto;
+    }
+
+    .iv-cat-board button {
+      aspect-ratio:1;
+      font-size:20px;
+      margin:0;
+      padding:5px;
+    }
+
+    .iv-memory-board {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:8px;
+      max-width:340px;
+      margin:15px auto;
+    }
+
+    .iv-memory-card {
+      aspect-ratio:1;
+      font-size:27px;
+      margin:0!important;
+    }
+
+    .iv-crossword-input {
+      text-transform:uppercase;
+    }
+
+    .iv-scrambled {
+      letter-spacing:5px;
+      text-align:center;
+      font-size:30px;
+    }
+
+    .iv-term-clue {
+      padding:18px;
+      background:rgba(201,166,245,.15);
+      border-radius:14px;
+    }
+
+    .iv-profile-panel {
+      max-width:650px;
+      margin:15px auto;
+    }
+
+    .iv-avatar-wrap {
+      width:110px;
+      height:110px;
+      border-radius:50%;
+      overflow:hidden;
+      margin:15px auto;
+      display:grid;
+      place-items:center;
+      background:#e8d9fa;
+      font-size:45px;
+    }
+
+    .iv-avatar-wrap img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .iv-profile-card {
+      text-align:left;
+    }
+
+    .iv-profile-panel textarea {
+      min-height:90px;
+      resize:vertical;
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  buildProfile();
+
+  document.querySelectorAll("#loopPoints, .loop-points").forEach(el => {
+    el.textContent = points;
+  });
+
+  console.log("INTRO-VERTED Game Zone loaded: 11 games + Profile.");
+
+})();
