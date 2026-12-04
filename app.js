@@ -1,4 +1,6 @@
+
 const intro = document.getElementById("intro");
+const confirmation = document.getElementById("confirmation");
 const welcome = document.getElementById("welcome");
 const dashboard = document.getElementById("dashboard");
 const studySection = document.getElementById("studySection");
@@ -99,8 +101,7 @@ for (let i = 0; i < 45; i++) {
   particles.appendChild(particle);
 }
 
-
-const confirmation = document.getElementById("confirmation");
+// SCREEN NAVIGATION
 
 function showScreen(screen) {
   intro.classList.add("hidden");
@@ -110,9 +111,28 @@ function showScreen(screen) {
   studySection.classList.add("hidden");
 
   screen.classList.remove("hidden");
+
+  updateBottomNavigation(screen);
 }
 
-// Enter intro → Yes/No screen
+// UPDATE ACTIVE BOTTOM NAVIGATION
+
+function updateBottomNavigation(screen) {
+  const activeFeature =
+    screen === dashboard ? "Home" :
+    screen === studySection ? "Study" : "";
+
+  document.querySelectorAll(".bottom-nav [data-feature]")
+    .forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.feature === activeFeature
+      );
+    });
+}
+
+// ENTER INTRO → YES/NO SCREEN
+
 function enterConfirmation() {
   showScreen(confirmation);
 }
@@ -126,17 +146,18 @@ document.getElementById("skipBtn").addEventListener("click", () => {
   enterConfirmation();
 });
 
-// YES → Login / Signup / Guest
+// YES → LOGIN / SIGNUP / GUEST
+
 document.getElementById("yesBtn").addEventListener("click", () => {
   playChime();
   showScreen(welcome);
 });
 
-// NO → Back to intro
+// NO → BACK TO INTRO
+
 document.getElementById("noBtn").addEventListener("click", () => {
   showScreen(intro);
 });
-
 
 // LOGIN AND SIGNUP PLACEHOLDERS
 
@@ -156,6 +177,7 @@ document.getElementById("guestBtn").addEventListener("click", () => {
 });
 
 // FEATURE NAVIGATION
+// Works for both dashboard and Study Corner navigation.
 
 document.querySelectorAll("[data-feature]").forEach(button => {
   button.addEventListener("click", () => {
@@ -175,20 +197,21 @@ document.querySelectorAll("[data-feature]").forEach(button => {
   });
 });
 
-// BACK TO DASHBOARD
+// LOOPAI BUTTON
 
-document.getElementById("studyBackBtn").addEventListener("click", () => {
-  showScreen(dashboard);
+document.getElementById("aiButton").addEventListener("click", () => {
+  alert("LoopAI is coming soon!");
 });
 
-
 // LOOP POINTS DISPLAY
+
 const loopPoints = document.getElementById("loopPoints");
 const achievementCount = document.getElementById("achievementCount");
 
 function updateDashboardStats() {
   if (loopPoints) {
-    loopPoints.textContent = localStorage.getItem("introverted-points") || "0";
+    loopPoints.textContent =
+      localStorage.getItem("introverted-points") || "0";
   }
 
   if (achievementCount) {
@@ -198,4 +221,3 @@ function updateDashboardStats() {
 }
 
 updateDashboardStats();
-
