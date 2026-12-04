@@ -158,14 +158,34 @@ document.getElementById("noBtn").addEventListener("click", () => {
   showScreen(intro);
 });
 
-// LOGIN AND SIGNUP PLACEHOLDERS
+// NICKNAME-ONLY ENTRY
 
-document.getElementById("loginBtn").addEventListener("click", () => {
-  alert("Login system will be added in the next development stage.");
-});
+const nicknameInput = document.getElementById("ivNicknameInput");
 
-document.getElementById("signupBtn").addEventListener("click", () => {
-  alert("Account registration will be added in the next development stage.");
+if (nicknameInput) {
+  nicknameInput.value =
+    localStorage.getItem("introverted-nickname") || "";
+}
+
+document.getElementById("guestBtn").addEventListener("click", () => {
+  const nickname = nicknameInput.value.trim();
+
+  if (!nickname) {
+    alert("Please enter your nickname first!");
+    nicknameInput.focus();
+    return;
+  }
+
+  localStorage.setItem("introverted-nickname", nickname);
+  localStorage.setItem("introverted-mode", "guest");
+
+  const greeting = dashboard.querySelector(".dashboard-header h1");
+
+  if (greeting) {
+    greeting.textContent = `Hello, ${nickname}! 💜`;
+  }
+
+  showScreen(dashboard);
 });
 
 // GUEST MODE
