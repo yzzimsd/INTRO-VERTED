@@ -1651,3 +1651,34 @@ body:not(.light) .quiz-choice {
     flex-direction: row;
   }
 }
+
+/* RESTORE ORIGINAL DASHBOARD SCROLLING */
+
+html,
+body {
+  width: 100%;
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+#dashboard,
+#studySection {
+  position: relative !important;
+  inset: auto !important;
+  width: 100%;
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+}
+
+#dashboard .bottom-nav,
+#studySection .bottom-nav {
+  position: fixed !important;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}
