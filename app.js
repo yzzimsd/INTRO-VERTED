@@ -7,7 +7,6 @@ const themeToggle = document.getElementById("themeToggle");
 const soundToggle = document.getElementById("soundToggle");
 
 let soundEnabled = true;
-let introTimer;
 
 // THEME SETTINGS
 
@@ -33,7 +32,7 @@ themeToggle.addEventListener("click", () => {
   themeToggle.textContent = isLight ? "🌙" : "☀️";
 });
 
-// ORIGINAL SOUND EFFECT USING WEB AUDIO
+// SOUND EFFECT
 
 function playChime() {
   if (!soundEnabled) return;
@@ -54,22 +53,22 @@ function playChime() {
 
     gain.gain.setValueAtTime(0.0001, audio.currentTime);
     gain.gain.exponentialRampToValueAtTime(
-      0.08,
-      audio.currentTime + 0.08 + index * 0.08
+      0.07,
+      audio.currentTime + 0.1 + index * 0.08
     );
     gain.gain.exponentialRampToValueAtTime(
       0.0001,
-      audio.currentTime + 1.3
+      audio.currentTime + 1.2
     );
 
     oscillator.connect(gain);
     gain.connect(audio.destination);
 
     oscillator.start(audio.currentTime);
-    oscillator.stop(audio.currentTime + 1.4);
+    oscillator.stop(audio.currentTime + 1.3);
   });
 
-  setTimeout(() => audio.close(), 2000);
+  setTimeout(() => audio.close(), 1800);
 }
 
 soundToggle.addEventListener("click", () => {
@@ -82,7 +81,7 @@ soundToggle.addEventListener("click", () => {
   if (soundEnabled) playChime();
 });
 
-// PARTICLE EFFECTS
+// PARTICLES
 
 const particles = document.getElementById("particles");
 
@@ -93,10 +92,8 @@ for (let i = 0; i < 45; i++) {
   particle.style.left = Math.random() * 100 + "%";
   particle.style.animationDuration =
     5 + Math.random() * 9 + "s";
-
   particle.style.animationDelay =
     Math.random() * 8 + "s";
-
   particle.style.opacity = Math.random();
 
   particles.appendChild(particle);
@@ -113,56 +110,36 @@ function showScreen(screen) {
 }
 
 function enterWelcome() {
-  clearTimeout(introTimer);
   showScreen(welcome);
 }
 
-document.getElementById("enterBtn").addEventListener(
-  "click",
-  () => {
-    playChime();
-    enterWelcome();
-  }
-);
-
-document.getElementById("skipBtn").addEventListener(
-  "click",
-  enterWelcome
-);
-
-// CINEMATIC INTRO AUTO DURATION
-
-introTimer = setTimeout(() => {
+document.getElementById("enterBtn").addEventListener("click", () => {
+  playChime();
   enterWelcome();
-}, 12000);
+});
+
+document.getElementById("skipBtn").addEventListener("click", () => {
+  enterWelcome();
+});
 
 // LOGIN AND SIGNUP PLACEHOLDERS
 
-document.getElementById("loginBtn").addEventListener(
-  "click",
-  () => {
-    alert("Login system will be added in the next development stage.");
-  }
-);
+document.getElementById("loginBtn").addEventListener("click", () => {
+  alert("Login system will be added in the next development stage.");
+});
 
-document.getElementById("signupBtn").addEventListener(
-  "click",
-  () => {
-    alert("Account registration will be added in the next development stage.");
-  }
-);
+document.getElementById("signupBtn").addEventListener("click", () => {
+  alert("Account registration will be added in the next development stage.");
+});
 
 // GUEST MODE
 
-document.getElementById("guestBtn").addEventListener(
-  "click",
-  () => {
-    localStorage.setItem("introverted-mode", "guest");
-    showScreen(dashboard);
-  }
-);
+document.getElementById("guestBtn").addEventListener("click", () => {
+  localStorage.setItem("introverted-mode", "guest");
+  showScreen(dashboard);
+});
 
-// FEATURE NAVIGATION PLACEHOLDERS
+// FEATURE NAVIGATION
 
 document.querySelectorAll("[data-feature]").forEach(button => {
   button.addEventListener("click", () => {
@@ -177,9 +154,6 @@ document.querySelectorAll("[data-feature]").forEach(button => {
   });
 });
 
-document.getElementById("aiButton").addEventListener(
-  "click",
-  () => {
-    alert("LoopAI is coming soon!");
-  }
-);
+document.getElementById("aiButton").addEventListener("click", () => {
+  alert("LoopAI is coming soon!");
+});
