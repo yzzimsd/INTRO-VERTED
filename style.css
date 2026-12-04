@@ -1705,3 +1705,27 @@ body {
 .bottom-nav {
   position: static !important;
 }
+
+/* FINAL HOME SCROLL REPAIR */
+
+html {
+  height: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: scroll !important;
+  touch-action: pan-y !important;
+}
+
+body {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  touch-action: pan-y !important;
+}
+
+#dashboard {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow: visible !important;
+  touch-action: pan-y !important;
+}
