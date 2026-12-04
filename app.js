@@ -175,3 +175,22 @@ document.querySelectorAll("[data-feature]").forEach(button => {
 document.getElementById("aiButton").addEventListener("click", () => {
   alert("LoopAI is coming soon!");
 });
+
+
+// LOOP POINTS DISPLAY
+const loopPoints = document.getElementById("loopPoints");
+const achievementCount = document.getElementById("achievementCount");
+
+function updateDashboardStats() {
+  if (loopPoints) {
+    loopPoints.textContent = localStorage.getItem("introverted-points") || "0";
+  }
+
+  if (achievementCount) {
+    achievementCount.textContent =
+      localStorage.getItem("introverted-achievements") || "0";
+  }
+}
+
+updateDashboardStats();
+
