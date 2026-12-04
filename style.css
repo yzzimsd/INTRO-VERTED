@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
 
 /* =====================================
@@ -1588,4 +1587,30 @@ body {
 
 .bottom-nav {
   position: static !important;
+}
+
+/* CUTE CALICO CAT DECORATION */
+.study-tool-card[data-study-tool="materials"] {
+  position: relative;
+  overflow: visible;
+}
+
+.calico-cat {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  right: -18px;
+  bottom: -22px;
+  z-index: 5;
+  filter: drop-shadow(0 5px 5px rgba(80, 50, 90, .18));
+  pointer-events: none;
+}
+
+@media (max-width: 380px) {
+  .calico-cat {
+    width: 68px;
+    height: 68px;
+    right: -10px;
+    bottom: -15px;
+  }
 }
