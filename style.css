@@ -565,3 +565,60 @@ body:not(.light) .primary-btn {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* YES OR NO SCREEN */
+
+.confirmation-screen {
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at top right, #e9cafa, transparent 45%),
+    linear-gradient(135deg, #e8d9ff, #f9dff0, #d4f4e9);
+}
+
+.confirmation-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 30px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 15px 45px rgba(100,70,130,.12);
+  backdrop-filter: blur(15px);
+}
+
+.confirmation-card h1 {
+  color: #704b91;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.confirmation-card > p:not(.intro-label) {
+  color: #806b91;
+  margin-bottom: 25px;
+}
+
+.confirmation-card .guest-btn {
+  margin-top: 20px;
+}
+
+body:not(.light) .confirmation-screen {
+  background: linear-gradient(135deg,#241932,#49345f,#284744);
+}
+
+body:not(.light) .confirmation-card {
+  background: rgba(255,255,255,.09);
+  border-color: rgba(255,255,255,.15);
+}
+
+body:not(.light) .confirmation-card h1 {
+  color: #f0dcff;
+}
+
+body:not(.light) .confirmation-card > p:not(.intro-label) {
+  color: #d6c6e7;
+}
+
