@@ -1529,11 +1529,14 @@ console.log("INTRO-VERTED Game Zone and Profile navigation connected!");
 
   const gamesPlayed =
     Number(localStorage.getItem("iv_games_played") || 0) + 1;
+
   localStorage.setItem("iv_games_played", gamesPlayed);
   window.ivSyncLeaderboard?.();
 
   state.finished = true;
+
   const result = $("ivGameResult");
+
   if (result) {
     result.innerHTML = `
       <div class="iv-win">
@@ -1542,11 +1545,8 @@ console.log("INTRO-VERTED Game Zone and Profile navigation connected!");
         <button data-iv-action="replay">Play Again</button>
         <button data-iv-action="back">Back to Games</button>
       </div>`;
-  
-          <button data-iv-action="back">Back to Games</button>
-        </div>`;
-    }
   }
+}
 
   function showGame(id) {
     currentGame = id;
