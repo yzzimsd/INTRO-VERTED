@@ -2813,16 +2813,26 @@ document.getElementById("ivSignupSubmit")?.addEventListener("click", async () =>
     let result;
 
     if (sessionData.session?.user?.is_anonymous) {
-      // Upgrade the existing anonymous player account.
-      result = await ivAuth.auth.signUp({
-  email,
-  password,
-  options: {
-    emailRedirectTo: "https://yzzimsd.github.io/INTRO-VERTED/",
-    data: { username }
-  }
-});
+  result = await ivAuth.auth.updateUser(
+    {
+      email,
+      password,
+      data: { username }
+    },
+    {
+      emailRedirectTo: "https://yzzimsd.github.io/INTRO-VERTED/"
     }
+  );
+} else {
+  result = await ivAuth.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: "https://yzzimsd.github.io/INTRO-VERTED/",
+      data: { username }
+    }
+  });
+}
 
     if (result.error) throw result.error;
 
