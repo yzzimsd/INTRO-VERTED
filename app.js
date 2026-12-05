@@ -206,7 +206,12 @@ document.querySelectorAll("[data-feature]").forEach(button => {
       return;
     }
 
-    alert(feature + " is coming soon!");
+    if (feature === "LearningHub") {
+  document.getElementById("ivLearningHub")?.classList.add("iv-open");
+  return;
+}
+
+alert(feature + " is coming soon!");
   });
 });
 
