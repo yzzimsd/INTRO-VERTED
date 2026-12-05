@@ -2558,7 +2558,11 @@ console.log("INTRO-VERTED navigation fix loaded!");
     return;
   }
 
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  window.ivSupabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+const db = window.ivSupabaseClient;
 
   const getName = () =>
     (localStorage.getItem("introverted-nickname") || "Learner")
@@ -2745,4 +2749,143 @@ document.getElementById("ivBackToSignup")?.addEventListener("click", () => {
 // Sign In → Welcome
 document.getElementById("ivLoginBackToWelcome")?.addEventListener("click", () => {
   showScreen(welcome);
+});
+
+
+// ======================================
+// INTRO-VERTED — SUPABASE ACCOUNT AUTH
+// ======================================
+
+const ivAuth = window.ivSupabaseClient;
+
+function ivEnterAccount(user, fallbackEmail = "") {
+  const username =
+    user?.user_metadata?.username ||
+    fallbackEmail.split("@")[0] ||
+    "Learner";
+
+  localStorage.setItem("introverted-nickname", username);
+  localStorage.setItem("introverted-mode", "account");
+
+  const greeting = dashboard.querySelector(".dashboard-header h1");
+  if (greeting) greeting.textContent = `Hello, ${username}! 💜`;
+
+  showScreen(dashboard);
+}
+
+// CREATE ACCOUNT
+document.getElementById("ivSignupSubmit")?.addEventListener("click", async () => {
+  if (!ivAuth) {
+    alert("Account service is unavailable. Please refresh the page.");
+    return;
+  }
+
+  const username = document.getElementById("ivSignupUsername").value.trim();
+  const email = document.getElementById("ivSignupEmail").value.trim();
+  const password = document.getElementById("ivSignupPassword").value;
+  const confirmPassword = document.getElementById("ivSignupConfirm").value;
+  const button = document.getElementById("ivSignupSubmit");
+
+  if (!username || !email || !password || !confirmPassword) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  if (password.length < 6) {
+    alert("Your password must be at least 6 characters.");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    alert("Your passwords do not match.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Creating account...";
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await ivAuth.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    let result;
+
+    if (sessionData.session?.user?.is_anonymous) {
+      // Upgrade the existing anonymous player account.
+      result = await ivAuth.auth.updateUser({
+        email,
+        password,
+        data: { username }
+      });
+    } else {
+      // Create a new permanent account.
+      result = await ivAuth.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { username }
+        }
+      });
+    }
+
+    if (result.error) throw result.error;
+
+    if (result.data.session) {
+      ivEnterAccount(result.data.user, email);
+      alert("Your INTRO-VERTED account is ready! 💜");
+    } else {
+      alert(
+        "Your account request was received! Please check your email for a confirmation link, then sign in."
+      );
+      showScreen(ivLoginScreen);
+    }
+
+  } catch (error) {
+    console.error("Signup error:", error);
+    alert("Could not create your account: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create Account 🌷";
+  }
+});
+
+// SIGN IN
+document.getElementById("ivLoginSubmit")?.addEventListener("click", async () => {
+  if (!ivAuth) {
+    alert("Account service is unavailable. Please refresh the page.");
+    return;
+  }
+
+  const email = document.getElementById("ivLoginEmail").value.trim();
+  const password = document.getElementById("ivLoginPassword").value;
+  const button = document.getElementById("ivLoginSubmit");
+
+  if (!email || !password) {
+    alert("Please enter your email and password.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Signing in...";
+
+  try {
+    const { data, error } = await ivAuth.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    ivEnterAccount(data.user, email);
+    alert("Welcome back to INTRO-VERTED! 💜");
+
+  } catch (error) {
+    console.error("Login error:", error);
+    alert("Sign in failed: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sign In 💜";
+  }
 });
