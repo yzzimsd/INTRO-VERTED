@@ -2373,4 +2373,197 @@
   // END OF LEARNING HUB
   // ==========================================
 
+
+  // ==========================================
+  // DIFFICULTY STAGES
+  // ==========================================
+
+  const difficultyStages = [
+    {
+      name: "Beginner",
+      icon: "🌱",
+      description: "Learn the basics and understand the fundamentals."
+    },
+    {
+      name: "Intermediate",
+      icon: "⚡",
+      description: "Practice your knowledge and solve more challenges."
+    },
+    {
+      name: "Advanced",
+      icon: "🚀",
+      description: "Apply what you learned to complex activities."
+    }
+  ];
+
+  function getStageGroups(lessons) {
+    const total = lessons.length;
+    const first = Math.ceil(total / 3);
+    const second = Math.ceil((total - first) / 2);
+
+    return [
+      lessons.slice(0, first),
+      lessons.slice(first, first + second),
+      lessons.slice(first + second)
+    ];
+  }
+
+  function showDifficultyStages(type, index) {
+    const parent = type === "language"
+      ? codingLanguages[index]
+      : categories[index];
+
+    if (!parent) return;
+
+    currentCategory = type === "category" ? parent : null;
+    currentLanguage = type === "language" ? parent : null;
+    currentLesson = null;
+
+    const lessons = parent.lessons || [];
+    const groups = getStageGroups(lessons);
+
+    home.style.display = "none";
+
+    content.innerHTML = `
+      <div class="iv-hub-panel">
+        <button class="iv-hub-btn secondary"
+          data-hub-action="back">
+          ← Back
+        </button>
+
+        <h2>${escapeHTML(parent.icon || "📚")}
+          ${escapeHTML(parent.name)}
+        </h2>
+
+        <p>Choose your difficulty level.</p>
+
+        <div class="iv-hub-grid">
+          ${difficultyStages.map((stage, i) => `
+            <button class="iv-category-card"
+              data-hub-action="difficulty"
+              data-stage="${i}"
+              data-type="${type}"
+              data-parent="${index}">
+              <span class="iv-category-icon">${stage.icon}</span>
+              <span class="iv-category-name">${stage.name}</span>
+              <span class="iv-category-description">
+                ${stage.description}
+              </span>
+              <small>${groups[i].length} lessons</small>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function showStageLessons(type, parentIndex, stageIndex) {
+    const parent = type === "language"
+      ? codingLanguages[parentIndex]
+      : categories[parentIndex];
+
+    if (!parent) return;
+
+    currentCategory = type === "category" ? parent : null;
+    currentLanguage = type === "language" ? parent : null;
+
+    const groups = getStageGroups(parent.lessons || []);
+    const lessons = groups[stageIndex] || [];
+
+    content.innerHTML = `
+      <div class="iv-hub-panel">
+        <button class="iv-hub-btn secondary"
+          data-hub-action="stages"
+          data-type="${type}"
+          data-parent="${parentIndex}">
+          ← Difficulty Stages
+        </button>
+
+        <h2>${difficultyStages[stageIndex].icon}
+          ${difficultyStages[stageIndex].name}
+        </h2>
+
+        <p>${escapeHTML(parent.name)} lessons</p>
+
+        <div class="iv-lesson-list">
+          ${lessons.map((lesson, i) => `
+            <button class="iv-lesson-item"
+              data-hub-action="lesson"
+              data-lesson="${(parent.lessons || []).indexOf(lesson)}">
+              <span>
+                <strong>${escapeHTML(lesson.title)}</strong>
+                <small>Open lesson and practice</small>
+              </span>
+              <span>›</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  // Replace category and language opening behavior
+
+  openCategory = function(index) {
+    const category = categories[index];
+    if (!category) return;
+
+    if (category.languages) {
+      currentCategory = category;
+      currentLanguage = null;
+      home.style.display = "none";
+
+      content.innerHTML = `
+        <div class="iv-hub-panel">
+          <button class="iv-hub-btn secondary"
+            data-hub-action="home">← All Categories</button>
+          <h2>💻 Coding Academy</h2>
+          <p>Choose a programming language to begin.</p>
+          <div class="iv-hub-grid">
+            ${category.languages.map(language => `
+              <button class="iv-category-card"
+                data-hub-action="language"
+                data-language="${codingLanguages.indexOf(language)}">
+                <span class="iv-category-icon">${escapeHTML(language.icon)}</span>
+                <span class="iv-category-name">${escapeHTML(language.name)}</span>
+                <span class="iv-category-description">${escapeHTML(language.description)}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    showDifficultyStages("category", index);
+  };
+
+  openLanguage = function(index) {
+    showDifficultyStages("language", index);
+  };
+
+  // Handle difficulty stage buttons
+
+  hub.addEventListener("click", event => {
+    const button = event.target.closest("[data-hub-action]");
+    if (!button) return;
+
+    const action = button.dataset.hubAction;
+
+    if (action === "difficulty") {
+      showStageLessons(
+        button.dataset.type,
+        Number(button.dataset.parent),
+        Number(button.dataset.stage)
+      );
+    }
+
+    if (action === "stages") {
+      showDifficultyStages(
+        button.dataset.type,
+        Number(button.dataset.parent)
+      );
+    }
+  });
+
 })();
