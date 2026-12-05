@@ -307,10 +307,27 @@ int main() {
         <p>${category.icon} ${category.title}</p>
         <h2>${title}</h2>
         <p>${description}</p>
-        <h3>Learning Guide</h3>
-        <p>Start by understanding the basic concepts of ${title}.
-        Read the topic description, review examples from your class,
-        and practice what you have learned.</p>
+        ${lessonData[category.title === "Coding Academy" ? title : ""] ? `
+  <h3>📖 Lesson Explanation</h3>
+  <p>${lessonData[title].explanation.replace(/\n/g, "<br>")}</p>
+
+  <h3>💻 Code Example</h3>
+  <textarea class="iv-hub-editor" readonly>${lessonData[title].example}</textarea>
+
+  <h3>✍️ Practice Challenge</h3>
+  <p>${lessonData[title].challenge}</p>
+
+  <input id="ivHubAnswer" class="iv-hub-search"
+    placeholder="Type your answer here...">
+
+  <button class="iv-hub-action" id="ivHubCheck">Check Answer</button>
+  <p id="ivHubFeedback"></p>
+` : `
+  <h3>Learning Guide</h3>
+  <p>Start by understanding the basic concepts of ${title}.
+  Read the topic description, review examples from your class,
+  and practice what you have learned.</p>
+`}
         <div class="iv-hub-note">
           📌 Study tip: Write down important terms, try a small example,
           and explain the concept in your own words.
