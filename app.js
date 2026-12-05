@@ -2893,3 +2893,26 @@ document.getElementById("ivLoginSubmit")?.addEventListener("click", async () => 
     button.textContent = "Sign In 💜";
   }
 });
+
+// ======================================
+// INTRO-VERTED — AUTOMATIC LOGIN
+// ======================================
+
+(async function checkSavedAccount() {
+  if (!ivAuth) return;
+
+  try {
+    const { data, error } = await ivAuth.auth.getSession();
+
+    if (error) throw error;
+
+    const user = data.session?.user;
+
+    if (user && !user.is_anonymous) {
+      ivEnterAccount(user, user.email || "");
+      console.log("Saved account restored! 💜");
+    }
+  } catch (error) {
+    console.error("Automatic login error:", error);
+  }
+})();
