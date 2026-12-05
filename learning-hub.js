@@ -350,6 +350,24 @@ int main() {
         <button class="iv-hub-action" id="ivHubTopicBack">← Back to Topics</button>
       `;
 
+const checkButton = detail.querySelector("#ivHubCheck");
+
+if (checkButton) {
+  checkButton.addEventListener("click", () => {
+    const answer = detail.querySelector("#ivHubAnswer").value.trim();
+    const feedback = detail.querySelector("#ivHubFeedback");
+    const correct = lessonData[title].answer;
+
+    if (answer.toLowerCase() === correct.toLowerCase()) {
+      feedback.textContent = "🎉 Correct! Great job!";
+      feedback.style.color = "green";
+    } else {
+      feedback.textContent = "Not quite. Review the example and try again!";
+      feedback.style.color = "orange";
+    }
+  });
+}
+
       const run = detail.querySelector("#ivHubRun");
       if (run) {
         run.addEventListener("click", () => {
