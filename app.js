@@ -3279,3 +3279,500 @@ document.getElementById("ivLoginSubmit")?.addEventListener("click", async () => 
 
   console.log("INTRO-VERTED three-stage quiz engine loaded.");
 })();
+
+
+/* ==========================================
+   INTRO-VERTED — SHARED QUIZ BANK CONNECTION
+   ========================================== */
+
+(() => {
+  // Create a shared question-bank registry.
+  window.ivStageQuizBankRef =
+    window.ivStageQuizBankRef || {};
+
+  // Connect the existing Computer Programming
+  // questions from the original quiz engine.
+  if (
+    window.ivQuizBanks &&
+    window.ivQuizBanks["Computer Programming"]
+  ) {
+    window.ivStageQuizBankRef["Computer Programming"] = {
+      Beginner: window.ivQuizBanks["Computer Programming"].map(item => ({
+        type: "choice",
+        question: item[0],
+        choices: item[1],
+        answer: item[2]
+      }))
+    };
+  }
+
+  console.log("INTRO-VERTED shared quiz bank is ready.");
+})();
+
+
+/* ==========================================
+   INTRO-VERTED — QUIZ BANK CONNECTION
+   PART 2: INTRODUCTION TO COMPUTING
+   APPEND AT THE VERY BOTTOM OF app.js
+   ========================================== */
+
+(() => {
+  const workspace = document.getElementById("studyWorkspace");
+
+  // Connect to the existing quiz engine.
+  // The original Part 1 must expose its bank first.
+  if (!window.ivStageQuizBankRef) {
+    console.error("Quiz bank connection is missing.");
+    alert("Quiz connection needs one small update. Please tell me before continuing.");
+    return;
+  }
+
+  const beginner = [
+    {
+      type: "choice",
+      question: "Which statement best describes the role of an operating system?",
+      choices: [
+        "It manages hardware resources and provides services for applications.",
+        "It converts every program directly into source code.",
+        "It replaces the need for computer memory.",
+        "It functions only as a tool for browsing websites."
+      ],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "Which component temporarily stores data and instructions currently being used by the CPU?",
+      choices: [
+        "Solid-state drive",
+        "Random Access Memory",
+        "Optical disc",
+        "Read-only memory"
+      ],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "Which number system uses only the digits 0 and 1?",
+      choices: [
+        "Decimal",
+        "Octal",
+        "Binary",
+        "Hexadecimal"
+      ],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "What is the primary purpose of an algorithm?",
+      choices: [
+        "To increase a computer's storage capacity",
+        "To replace all programming languages",
+        "To describe the physical parts of a computer",
+        "To provide ordered steps for solving a problem"
+      ],
+      answer: 3
+    },
+    {
+      type: "choice",
+      question: "Which of the following is an example of system software?",
+      choices: [
+        "Linux",
+        "Presentation software",
+        "Photo editor",
+        "Spreadsheet application"
+      ],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "What does the term 'data integrity' refer to?",
+      choices: [
+        "The speed at which data is transmitted",
+        "The accuracy and consistency of data",
+        "The physical size of a storage device",
+        "The number of users connected to a network"
+      ],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "Which device converts digital signals into a form suitable for transmission over certain communication channels?",
+      choices: [
+        "Scanner",
+        "Projector",
+        "Modem",
+        "Keyboard"
+      ],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "Which network type generally covers a limited area such as a school laboratory?",
+      choices: [
+        "WAN",
+        "MAN",
+        "GAN",
+        "LAN"
+      ],
+      answer: 3
+    },
+    {
+      type: "choice",
+      question: "What is the main function of a database management system?",
+      choices: [
+        "To organize, store, retrieve, and manage data",
+        "To manufacture computer hardware",
+        "To replace the computer's operating system",
+        "To provide electrical power to servers"
+      ],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "Which protocol is commonly used to securely access websites?",
+      choices: [
+        "FTP",
+        "HTTPS",
+        "SMTP",
+        "POP3"
+      ],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "What does CPU clock speed generally indicate?",
+      choices: [
+        "The amount of permanent storage available",
+        "The number of installed applications",
+        "The rate of the CPU's clock cycles",
+        "The physical dimensions of the processor"
+      ],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "Which memory type is typically non-volatile?",
+      choices: [
+        "Cache",
+        "RAM",
+        "CPU register",
+        "ROM"
+      ],
+      answer: 3
+    },
+    {
+      type: "choice",
+      question: "Which term describes a set of rules governing communication between devices?",
+      choices: [
+        "Protocol",
+        "Compiler",
+        "Directory",
+        "Interface theme"
+      ],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "What is the primary purpose of an IP address?",
+      choices: [
+        "To identify a computer's processor model",
+        "To identify a device on an IP network",
+        "To encrypt every file automatically",
+        "To determine the computer's storage capacity"
+      ],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "Which of these is an example of an input device?",
+      choices: [
+        "Monitor",
+        "Speaker",
+        "Scanner",
+        "Projector"
+      ],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "What does cloud computing primarily allow users to do?",
+      choices: [
+        "Operate computers without electricity",
+        "Eliminate all cybersecurity risks",
+        "Use only locally installed software",
+        "Access computing resources over a network"
+      ],
+      answer: 3
+    },
+    {
+      type: "choice",
+      question: "Which unit represents eight bits?",
+      choices: [
+        "Byte",
+        "Kilobyte",
+        "Megabyte",
+        "Gigabyte"
+      ],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "Which security principle ensures that information is accessible only to authorized people?",
+      choices: [
+        "Availability",
+        "Confidentiality",
+        "Redundancy",
+        "Compatibility"
+      ],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "What is the purpose of a compiler?",
+      choices: [
+        "To manage network connections",
+        "To store user passwords",
+        "To translate source code into another form, often machine code",
+        "To physically connect computer components"
+      ],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "Which component performs arithmetic and logical operations inside a CPU?",
+      choices: [
+        "Control Unit",
+        "Power Supply Unit",
+        "Network Interface Card",
+        "Arithmetic Logic Unit"
+      ],
+      answer: 3
+    }
+  ];
+
+  const intermediate = [
+    {
+      type: "identification",
+      question: "What is the software layer that manages communication between an operating system and hardware devices?",
+      answers: ["device driver", "driver"]
+    },
+    {
+      type: "identification",
+      question: "What is the process of converting human-readable domain names into IP addresses?",
+      answers: ["dns resolution", "domain name resolution", "domain name system resolution"]
+    },
+    {
+      type: "identification",
+      question: "What type of memory loses its stored contents when electrical power is removed?",
+      answers: ["volatile memory"]
+    },
+    {
+      type: "identification",
+      question: "What is the term for malicious software designed to secretly collect information from a user?",
+      answers: ["spyware"]
+    },
+    {
+      type: "identification",
+      question: "What network topology connects every device to a central connecting device?",
+      answers: ["star topology", "star"]
+    },
+    {
+      type: "identification",
+      question: "What is the smallest unit of digital information that can represent either 0 or 1?",
+      answers: ["bit", "binary digit"]
+    },
+    {
+      type: "identification",
+      question: "What is the process of creating an additional copy of data to protect against loss?",
+      answers: ["backup", "data backup", "backing up"]
+    },
+    {
+      type: "identification",
+      question: "What type of software manages computer resources and provides a platform for applications?",
+      answers: ["operating system", "os"]
+    },
+    {
+      type: "identification",
+      question: "What is the unauthorized attempt to gain access to a computer system or network called?",
+      answers: ["intrusion", "unauthorized access"]
+    },
+    {
+      type: "identification",
+      question: "What is the numerical representation used to identify a device on an IP network?",
+      answers: ["ip address", "internet protocol address"]
+    },
+    {
+      type: "identification",
+      question: "What is the process of dividing a network into smaller logical networks called?",
+      answers: ["subnetting", "network subnetting"]
+    },
+    {
+      type: "identification",
+      question: "What type of application software is designed to organize numerical data in rows and columns?",
+      answers: ["spreadsheet", "spreadsheet software", "spreadsheet application"]
+    },
+    {
+      type: "identification",
+      question: "What is the temporary high-speed memory located close to or inside the processor called?",
+      answers: ["cache memory", "cpu cache", "cache"]
+    },
+    {
+      type: "identification",
+      question: "What is the practice of confirming a user's identity before granting access called?",
+      answers: ["authentication", "user authentication"]
+    },
+    {
+      type: "identification",
+      question: "What type of network typically connects devices across cities, countries, or large geographical areas?",
+      answers: ["wide area network", "wan"]
+    },
+    {
+      type: "identification",
+      question: "What is the software component that allows a user to interact with a computer system called?",
+      answers: ["user interface", "ui"]
+    },
+    {
+      type: "identification",
+      question: "What is the process of converting encrypted information back into readable form called?",
+      answers: ["decryption", "decrypting"]
+    },
+    {
+      type: "identification",
+      question: "What is the method of organizing data into related tables to reduce unnecessary duplication called?",
+      answers: ["database normalization", "normalization"]
+    },
+    {
+      type: "identification",
+      question: "What is the term for a weakness in a computer system that could be exploited by a threat?",
+      answers: ["vulnerability", "security vulnerability"]
+    },
+    {
+      type: "identification",
+      question: "What is the technology that allows multiple virtual computers to run on one physical machine called?",
+      answers: ["virtualization", "server virtualization"]
+    }
+  ];
+
+  const advanced = [
+    {
+      type: "identification",
+      question: "What security model requires users to prove their identity through two or more independent verification factors?",
+      answers: ["multi factor authentication", "multifactor authentication", "mfa", "two factor authentication", "2fa"]
+    },
+    {
+      type: "identification",
+      question: "What distributed computing architecture divides work among multiple independent computers that communicate over a network?",
+      answers: ["distributed computing", "distributed system", "distributed systems"]
+    },
+    {
+      type: "identification",
+      question: "What principle states that users should receive only the permissions necessary to perform their assigned tasks?",
+      answers: ["principle of least privilege", "least privilege", "polp"]
+    },
+    {
+      type: "identification",
+      question: "What database property ensures that a transaction is treated as a complete unit rather than a partially completed operation?",
+      answers: ["atomicity"]
+    },
+    {
+      type: "identification",
+      question: "What type of cyberattack overwhelms a service with traffic from many distributed sources?",
+      answers: ["distributed denial of service", "ddos attack", "ddos"]
+    },
+    {
+      type: "identification",
+      question: "What computing model allows applications to use shared processing resources through internet-based services?",
+      answers: ["cloud computing"]
+    },
+    {
+      type: "identification",
+      question: "What security technique transforms readable information into an unreadable form using an algorithm and a key?",
+      answers: ["encryption", "cryptographic encryption"]
+    },
+    {
+      type: "identification",
+      question: "What database structure improves retrieval speed by maintaining an additional organized reference to records?",
+      answers: ["database index", "index", "database indexing"]
+    },
+    {
+      type: "identification",
+      question: "What is the term for a system's ability to continue operating when one or more components fail?",
+      answers: ["fault tolerance", "fault tolerant design"]
+    },
+    {
+      type: "identification",
+      question: "What architecture separates an application into presentation, processing, and data management layers?",
+      answers: ["three tier architecture", "3 tier architecture", "three layer architecture", "3 layer architecture"]
+    },
+    {
+      type: "identification",
+      question: "What is the process of assigning logical addresses to network interfaces and forwarding packets between networks?",
+      answers: ["routing", "ip routing", "network routing"]
+    },
+    {
+      type: "identification",
+      question: "What security approach assumes that no user or device should be trusted automatically, even inside a network?",
+      answers: ["zero trust", "zero trust architecture", "zero trust security"]
+    },
+    {
+      type: "identification",
+      question: "What database mechanism ensures that concurrent transactions do not produce conflicting or inconsistent results?",
+      answers: ["concurrency control", "database concurrency control"]
+    },
+    {
+      type: "identification",
+      question: "What is the ability of a system to handle increased workload by adding resources called?",
+      answers: ["scalability", "system scalability"]
+    },
+    {
+      type: "identification",
+      question: "What type of backup copies only data changed since the most recent backup of any type?",
+      answers: ["incremental backup"]
+    },
+    {
+      type: "identification",
+      question: "What is the security process of checking and recording the actions performed by users within a system?",
+      answers: ["auditing", "security auditing", "audit logging"]
+    },
+    {
+      type: "identification",
+      question: "What is the software development approach that combines development and IT operations to improve delivery and reliability?",
+      answers: ["devops", "development and operations"]
+    },
+    {
+      type: "identification",
+      question: "What is the measure of the time required for a system to respond to a request?",
+      answers: ["latency", "response latency"]
+    },
+    {
+      type: "identification",
+      question: "What type of database is designed to store and process highly connected data through nodes and relationships?",
+      answers: ["graph database", "graph db"]
+    },
+    {
+      type: "identification",
+      question: "What is the process of restoring a system and its data after a major disruption called?",
+      answers: ["disaster recovery", "it disaster recovery"]
+    }
+  ];
+
+  const validBank = {
+    Beginner: beginner,
+    Intermediate: intermediate,
+    Advanced: advanced
+  };
+
+  // Confirm that every stage contains exactly 20 questions.
+  for (const [stage, questions] of Object.entries(validBank)) {
+    if (questions.length !== 20) {
+      console.error("Invalid question count:", stage, questions.length);
+      return;
+    }
+  }
+
+  // Register the subject in the existing quiz engine.
+  window.ivStageQuizBankRef["Introduction to Computing"] = validBank;
+
+  console.log("Introduction to Computing: 60 questions registered.");
+})();
+
