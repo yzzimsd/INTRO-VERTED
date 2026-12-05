@@ -188,12 +188,6 @@ document.getElementById("guestBtn").addEventListener("click", () => {
   showScreen(dashboard);
 });
 
-// GUEST MODE
-
-document.getElementById("guestBtn").addEventListener("click", () => {
-  localStorage.setItem("introverted-mode", "guest");
-  showScreen(dashboard);
-});
 
 // FEATURE NAVIGATION
 // Works for both dashboard and Study Corner navigation.
