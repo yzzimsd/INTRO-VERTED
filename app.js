@@ -2814,20 +2814,14 @@ document.getElementById("ivSignupSubmit")?.addEventListener("click", async () =>
 
     if (sessionData.session?.user?.is_anonymous) {
       // Upgrade the existing anonymous player account.
-      result = await ivAuth.auth.updateUser({
-        email,
-        password,
-        data: { username }
-      });
-    } else {
-      // Create a new permanent account.
       result = await ivAuth.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { username }
-        }
-      });
+  email,
+  password,
+  options: {
+    emailRedirectTo: "https://yzzimsd.github.io/INTRO-VERTED/",
+    data: { username }
+  }
+});
     }
 
     if (result.error) throw result.error;
