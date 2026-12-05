@@ -108,23 +108,19 @@
   ];
 const lessonData = {
   "C++": {
-    "Variables and Data Types": {
-      title: "Variables and Data Types",
-      explanation: `
-        Variables are containers used to store information.
+    explanation: `
+      Variables are containers used to store information.
 
-        Common C++ data types:
+      Common C++ data types:
 
-        • int - stores whole numbers
-        • float - stores decimal numbers
-        • double - stores more precise decimal numbers
-        • char - stores a single character
-        • string - stores text
-        • bool - stores true or false
-
-        Every variable needs a data type and a name.
-      `,
-      example: `#include <iostream>
+      • int - stores whole numbers
+      • float - stores decimal numbers
+      • double - stores decimal numbers with more precision
+      • char - stores a single character
+      • string - stores text
+      • bool - stores true or false
+    `,
+    example: `#include <iostream>
 #include <string>
 using namespace std;
 
@@ -139,9 +135,8 @@ int main() {
 
     return 0;
 }`,
-      challenge: "Create a variable named score with a value of 100.",
-      answer: "int score = 100;"
-    }
+    challenge: "Create a variable named score with a value of 100.",
+    answer: "int score = 100;"
   }
 };
 
