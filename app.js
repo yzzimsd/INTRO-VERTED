@@ -2687,3 +2687,62 @@ console.log("INTRO-VERTED navigation fix loaded!");
     );
   }, 20000);
 })();
+
+// ======================================
+// INTRO-VERTED — ACCOUNT SCREEN NAVIGATION
+// ======================================
+
+const ivSignupScreen = document.getElementById("ivSignupScreen");
+const ivLoginScreen = document.getElementById("ivLoginScreen");
+
+// Include the account screens in the navigation system.
+const ivPreviousShowScreen = showScreen;
+
+showScreen = function(screen) {
+  [
+    intro,
+    confirmation,
+    welcome,
+    dashboard,
+    studySection,
+    ivGameSection,
+    ivProfileSection,
+    ivSignupScreen,
+    ivLoginScreen
+  ].forEach(item => {
+    if (item) item.classList.add("hidden");
+  });
+
+  if (screen) screen.classList.remove("hidden");
+  updateBottomNavigation(screen);
+};
+
+// Welcome → Sign Up
+document.getElementById("ivShowSignup")?.addEventListener("click", () => {
+  showScreen(ivSignupScreen);
+});
+
+// Welcome → Sign In
+document.getElementById("ivShowLogin")?.addEventListener("click", () => {
+  showScreen(ivLoginScreen);
+});
+
+// Sign Up → Sign In
+document.getElementById("ivBackToLogin")?.addEventListener("click", () => {
+  showScreen(ivLoginScreen);
+});
+
+// Sign Up → Welcome
+document.getElementById("ivBackToWelcome")?.addEventListener("click", () => {
+  showScreen(welcome);
+});
+
+// Sign In → Sign Up
+document.getElementById("ivBackToSignup")?.addEventListener("click", () => {
+  showScreen(ivSignupScreen);
+});
+
+// Sign In → Welcome
+document.getElementById("ivLoginBackToWelcome")?.addEventListener("click", () => {
+  showScreen(welcome);
+});
