@@ -185,12 +185,9 @@
 
   function init() {
     const dashboard = document.getElementById("dashboard");
-    if (!dashboard || document.getElementById("ivLearningButton")) return;
+    const learningCard = dashboard?.querySelector('[data-feature="LearningHub"]');
 
-    const dashboard = document.getElementById("dashboard");
-const learningCard = dashboard?.querySelector('[data-feature="LearningHub"]');
-
-if (!dashboard || !learningCard || document.getElementById("ivLearningHub")) return;
+    if (!dashboard || !learningCard || document.getElementById("ivLearningHub")) return;
 
     const hub = document.createElement("section");
     hub.id = "ivLearningHub";
