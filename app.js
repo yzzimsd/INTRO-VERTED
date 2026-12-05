@@ -4561,3 +4561,477 @@ document.getElementById("ivLoginSubmit")?.addEventListener("click", async () => 
   console.log("Physics for Computing: 60 questions registered.");
 })();
 
+
+/* ==================================================
+   INTRO-VERTED — FINAL THREE-STAGE QUIZ ENGINE
+   Connects all four subjects and all quiz stages
+   ================================================== */
+
+(() => {
+  const workspace = document.getElementById("studyWorkspace");
+  if (!workspace) return;
+
+  const banks = window.ivStageQuizBankRef || {};
+
+  // Add the missing Computer Programming stages.
+  banks["Computer Programming"] = banks["Computer Programming"] || {};
+
+  banks["Computer Programming"].Intermediate = [
+    {type:"identification",question:"What is the process of finding and correcting errors in a program?",answers:["debugging"]},
+    {type:"identification",question:"What programming structure repeatedly executes a block of instructions while a condition is true?",answers:["while loop","while"]},
+    {type:"identification",question:"What is a named storage location used to hold a value that can change during program execution?",answers:["variable"]},
+    {type:"identification",question:"What is a collection of related values stored under one identifier and accessed using indexes?",answers:["array"]},
+    {type:"identification",question:"What is a reusable block of code designed to perform a particular task called?",answers:["function","method"]},
+    {type:"identification",question:"What is the process of converting source code into machine code before execution?",answers:["compilation","compile"]},
+    {type:"identification",question:"What error occurs when a program violates the grammar rules of its programming language?",answers:["syntax error"]},
+    {type:"identification",question:"What is a named value passed into a function when it is called?",answers:["argument","actual parameter"]},
+    {type:"identification",question:"What is the variable listed in a function definition that receives an argument called?",answers:["parameter","formal parameter"]},
+    {type:"identification",question:"What programming structure chooses between alternative execution paths based on a condition?",answers:["conditional statement","selection statement","if statement"]},
+    {type:"identification",question:"What is the process of dividing a complex problem into smaller manageable parts?",answers:["decomposition","problem decomposition"]},
+    {type:"identification",question:"What is the value returned by a function to the code that called it called?",answers:["return value"]},
+    {type:"identification",question:"What is a variable declared inside a function and accessible only within its local scope called?",answers:["local variable"]},
+    {type:"identification",question:"What is the programming error that occurs while a program is running called?",answers:["runtime error","run time error"]},
+    {type:"identification",question:"What is the process of arranging data in a particular order, such as ascending or descending?",answers:["sorting"]},
+    {type:"identification",question:"What is the process of locating a particular item within a collection of data?",answers:["searching","search algorithm"]},
+    {type:"identification",question:"What is a loop that executes its body at least once before checking its condition?",answers:["do while loop","do-while loop"]},
+    {type:"identification",question:"What is the comparison of two values to determine their relationship called?",answers:["relational operation","comparison operation","comparison"]},
+    {type:"identification",question:"What is the process of writing instructions in a language that a computer can execute called?",answers:["programming","coding"]},
+    {type:"identification",question:"What is a diagram that represents the sequence and decisions of an algorithm using symbols?",answers:["flowchart"]}
+  ];
+
+  banks["Computer Programming"].Advanced = [
+    {type:"identification",question:"What programming concept allows an object to take different forms through a shared interface?",answers:["polymorphism"]},
+    {type:"identification",question:"What object-oriented principle combines data and the methods that operate on that data?",answers:["encapsulation"]},
+    {type:"identification",question:"What object-oriented concept allows a class to acquire properties and behaviors from another class?",answers:["inheritance"]},
+    {type:"identification",question:"What is the process of calling a function from within its own definition called?",answers:["recursion","recursive call"]},
+    {type:"identification",question:"What is the time-complexity notation describing an algorithm's upper bound called?",answers:["big o notation","big-o notation","o notation"]},
+    {type:"identification",question:"What data structure follows the Last In, First Out principle?",answers:["stack"]},
+    {type:"identification",question:"What data structure follows the First In, First Out principle?",answers:["queue"]},
+    {type:"identification",question:"What data structure stores elements as nodes connected through references or pointers?",answers:["linked list"]},
+    {type:"identification",question:"What is the process of hiding implementation details while exposing essential functionality called?",answers:["abstraction"]},
+    {type:"identification",question:"What is a function that accepts another function as an argument or returns a function called?",answers:["higher order function","higher-order function"]},
+    {type:"identification",question:"What is the condition in which two or more threads access shared data without proper coordination called?",answers:["race condition"]},
+    {type:"identification",question:"What programming technique allows multiple tasks to make progress during overlapping periods?",answers:["concurrency","concurrent programming"]},
+    {type:"identification",question:"What is the process of breaking a program into independent modules with defined responsibilities called?",answers:["modularization","modular programming"]},
+    {type:"identification",question:"What is a method that automatically runs when an object is created called?",answers:["constructor"]},
+    {type:"identification",question:"What is the process of converting an object into a format suitable for storage or transmission called?",answers:["serialization"]},
+    {type:"identification",question:"What is the programming practice of writing tests before implementing the corresponding functionality called?",answers:["test driven development","test-driven development","tdd"]},
+    {type:"identification",question:"What is the technique of solving a problem by dividing it into smaller instances of the same problem called?",answers:["divide and conquer","divide-and-conquer"]},
+    {type:"identification",question:"What is the data structure that organizes values in parent-child relationships called?",answers:["tree","tree data structure"]},
+    {type:"identification",question:"What is the technique of storing previously computed results to avoid repeating expensive operations called?",answers:["memoization"]},
+    {type:"identification",question:"What is the process of restructuring code to improve its design without changing its external behavior called?",answers:["refactoring","code refactoring"]}
+  ];
+
+  // Validate all subject banks.
+  const requiredSubjects = [
+    "Computer Programming",
+    "Introduction to Computing",
+    "Mathematics in the Modern World",
+    "Physics for Computing"
+  ];
+
+  const requiredStages = ["Beginner", "Intermediate", "Advanced"];
+
+  for (const subject of requiredSubjects) {
+    if (!banks[subject]) {
+      console.error("Missing subject bank:", subject);
+      alert("Missing question bank: " + subject);
+      return;
+    }
+
+    for (const stage of requiredStages) {
+      if (!Array.isArray(banks[subject][stage]) || banks[subject][stage].length !== 20) {
+        console.error("Invalid question bank:", subject, stage);
+        alert(subject + " — " + stage + " must have exactly 20 questions.");
+        return;
+      }
+    }
+  }
+
+  window.ivStageQuizBankRef = banks;
+
+  const STORAGE_KEY = "iv-three-stage-progress-v2";
+
+  let subject = "";
+  let stage = "";
+  let questions = [];
+  let index = 0;
+  let score = 0;
+  let answered = false;
+  let selectedAnswer = null;
+  let currentChoices = [];
+  let currentCorrect = -1;
+
+  function getSaved() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveStage() {
+    const saved = getSaved();
+    saved[subject] = saved[subject] || {};
+    saved[subject][stage] = {
+      score,
+      index,
+      completed: index >= questions.length,
+      updatedAt: Date.now()
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function normalize(value) {
+    return String(value || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9\s]/g, "")
+      .replace(/\s+/g, " ");
+  }
+
+  function shuffle(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function addStyles() {
+    if (document.getElementById("iv-final-quiz-styles")) return;
+
+    const style = document.createElement("style");
+    style.id = "iv-final-quiz-styles";
+    style.textContent = `
+      .ivq-wrap{max-width:850px;margin:0 auto;padding:20px;color:var(--text-color,#fff)}
+      .ivq-panel{padding:22px;border:1px solid rgba(180,150,255,.25);border-radius:20px;background:rgba(120,95,160,.10)}
+      .ivq-title{font-size:clamp(22px,5vw,30px);font-weight:800;margin:0 0 8px}
+      .ivq-muted{opacity:.75;font-size:14px}
+      .ivq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
+      .ivq-btn{width:100%;padding:14px 16px;border:1px solid rgba(190,160,255,.35);border-radius:13px;background:rgba(160,130,220,.13);color:inherit;font:inherit;text-align:left;cursor:pointer;margin-top:10px}
+      .ivq-btn:hover{background:rgba(160,130,220,.25)}
+      .ivq-primary{background:#9273d8;color:white;border:0;text-align:center;font-weight:700}
+      .ivq-option{display:block;width:100%;text-align:left;margin:10px 0;padding:14px;border:1px solid rgba(180,150,255,.35);border-radius:12px;background:rgba(150,120,200,.10);color:inherit;font:inherit;cursor:pointer}
+      .ivq-option:disabled{cursor:default;opacity:.9}
+      .ivq-option.ivq-selected{border:2px solid #a98bff;background:rgba(150,120,255,.25)}
+      .ivq-option.ivq-correct{border:2px solid #43b98b;background:rgba(67,185,139,.16)}
+      .ivq-option.ivq-wrong{border:2px solid #d87587;background:rgba(216,117,135,.15)}
+      .ivq-input{box-sizing:border-box;width:100%;padding:15px;border-radius:12px;border:1px solid rgba(180,150,255,.4);background:rgba(255,255,255,.08);color:inherit;font:inherit;margin:15px 0}
+      .ivq-progress{height:9px;border-radius:20px;background:rgba(150,130,180,.2);overflow:hidden;margin:16px 0}
+      .ivq-progress span{display:block;height:100%;background:#a88af0;transition:width .2s}
+      .ivq-feedback{padding:13px;border-radius:12px;margin-top:14px}
+      .ivq-good{background:rgba(67,185,139,.15)}
+      .ivq-bad{background:rgba(216,117,135,.15)}
+      .ivq-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+      .ivq-actions button{flex:1;min-width:110px}
+      .ivq-back{margin-bottom:18px}
+    `;
+    document.head.appendChild(style);
+  }
+
+  function shell(content) {
+    addStyles();
+    workspace.innerHTML = `<div class="ivq-wrap">${content}</div>`;
+    workspace.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  function showSubjects() {
+    subject = "";
+    const saved = getSaved();
+
+    shell(`
+      <div class="ivq-panel">
+        <button class="ivq-btn ivq-back" data-ivq-action="exit">← Back</button>
+        <h2 class="ivq-title">Study Quiz Center</h2>
+        <p class="ivq-muted">Choose a subject to begin your 3-stage assessment.</p>
+        <div class="ivq-grid">
+          ${requiredSubjects.map(name => {
+            const records = saved[name] || {};
+            const completed = requiredStages.filter(level => records[level]?.completed).length;
+            return `
+              <button class="ivq-btn" data-ivq-subject="${escapeHTML(name)}">
+                <strong>${escapeHTML(name)}</strong><br>
+                <small>${completed}/3 stages completed</small>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `);
+  }
+
+  function showStages() {
+    const saved = getSaved()[subject] || {};
+
+    shell(`
+      <div class="ivq-panel">
+        <button class="ivq-btn ivq-back" data-ivq-action="subjects">← Subjects</button>
+        <h2 class="ivq-title">${escapeHTML(subject)}</h2>
+        <p class="ivq-muted">Each stage contains 20 questions.</p>
+        <div class="ivq-grid">
+          ${requiredStages.map(level => {
+            const record = saved[level];
+            const status = record?.completed
+              ? `Completed • Score: ${record.score}/20`
+              : record
+                ? `Saved progress • Score: ${record.score}/20`
+                : "Not started";
+            return `
+              <button class="ivq-btn" data-ivq-stage="${level}">
+                <strong>${level}</strong><br>
+                <small>${status}</small>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `);
+  }
+
+  function startStage(level, reset = false) {
+    stage = level;
+    questions = [...banks[subject][stage]];
+    index = 0;
+    score = 0;
+    answered = false;
+    selectedAnswer = null;
+
+    const saved = getSaved()[subject]?.[stage];
+
+    if (saved && !reset && !saved.completed) {
+      index = Math.min(saved.index || 0, questions.length);
+      score = saved.score || 0;
+    }
+
+    renderQuestion();
+  }
+
+  function prepareChoices(question) {
+    const entries = question.choices.map((choice, originalIndex) => ({
+      text: choice,
+      correct: originalIndex === question.answer
+    }));
+
+    const shuffled = shuffle(entries);
+    currentChoices = shuffled.map(item => item.text);
+    currentCorrect = shuffled.findIndex(item => item.correct);
+  }
+
+  function renderQuestion() {
+    if (index >= questions.length) {
+      finishStage();
+      return;
+    }
+
+    answered = false;
+    selectedAnswer = null;
+
+    const question = questions[index];
+    const isChoice = question.type === "choice";
+
+    if (isChoice) prepareChoices(question);
+
+    const progress = (index / questions.length) * 100;
+
+    shell(`
+      <div class="ivq-panel">
+        <button class="ivq-btn ivq-back" data-ivq-action="stages">← Back to stages</button>
+        <p class="ivq-muted">${escapeHTML(subject)} • ${stage}</p>
+        <h2 class="ivq-title">Question ${index + 1} of 20</h2>
+        <div class="ivq-progress"><span style="width:${progress}%"></span></div>
+        <p class="ivq-muted">Current score: ${score}/20</p>
+        <h3 style="font-size:19px;line-height:1.5;margin:22px 0">${escapeHTML(question.question)}</h3>
+        <div id="ivq-answer-area">
+          ${isChoice
+            ? currentChoices.map((choice, i) => `
+                <button class="ivq-option" data-ivq-choice="${i}">
+                  ${String.fromCharCode(65 + i)}. ${escapeHTML(choice)}
+                </button>
+              `).join("")
+            : `
+                <input class="ivq-input" id="ivq-identification" type="text"
+                  placeholder="Type your answer here..." autocomplete="off">
+                <button class="ivq-btn ivq-primary" data-ivq-action="check">Check answer</button>
+              `
+          }
+        </div>
+        <div id="ivq-feedback"></div>
+        <div class="ivq-actions" id="ivq-next-area"></div>
+      </div>
+    `);
+  }
+
+  function showFeedback(correct, acceptedAnswer) {
+    const feedback = document.getElementById("ivq-feedback");
+    const nextArea = document.getElementById("ivq-next-area");
+
+    feedback.innerHTML = `
+      <div class="ivq-feedback ${correct ? "ivq-good" : "ivq-bad"}">
+        <strong>${correct ? "Correct!" : "Not quite."}</strong>
+        ${correct ? "Well done!" : `Accepted answer: ${escapeHTML(acceptedAnswer)}`}
+      </div>
+    `;
+
+    nextArea.innerHTML = `
+      <button class="ivq-btn ivq-primary" data-ivq-action="next">
+        ${index === 19 ? "See Results" : "Next Question →"}
+      </button>
+    `;
+  }
+
+  function checkChoice(choiceIndex) {
+    if (answered) return;
+    answered = true;
+
+    const correct = choiceIndex === currentCorrect;
+    if (correct) score++;
+
+    document.querySelectorAll("[data-ivq-choice]").forEach(button => {
+      const i = Number(button.dataset.ivqChoice);
+      button.disabled = true;
+      if (i === currentCorrect) button.classList.add("ivq-correct");
+      else if (i === choiceIndex) button.classList.add("ivq-wrong");
+    });
+
+    saveStage();
+    showFeedback(correct, currentChoices[currentCorrect]);
+  }
+
+  function checkIdentification() {
+    if (answered) return;
+
+    const input = document.getElementById("ivq-identification");
+    const value = normalize(input?.value);
+
+    if (!value) {
+      if (input) input.focus();
+      return;
+    }
+
+    answered = true;
+    const accepted = questions[index].answers || [];
+    const correct = accepted.some(answer => normalize(answer) === value);
+
+    if (correct) score++;
+
+    if (input) input.disabled = true;
+
+    const checkButton = workspace.querySelector('[data-ivq-action="check"]');
+    if (checkButton) checkButton.disabled = true;
+
+    saveStage();
+    showFeedback(correct, accepted[0] || "No answer provided");
+  }
+
+  function nextQuestion() {
+    if (!answered) return;
+    index++;
+    saveStage();
+    renderQuestion();
+  }
+
+  function finishStage() {
+    const saved = getSaved();
+    saved[subject] = saved[subject] || {};
+    saved[subject][stage] = {
+      score,
+      index: 20,
+      completed: true,
+      updatedAt: Date.now()
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+
+    shell(`
+      <div class="ivq-panel" style="text-align:center">
+        <h2 class="ivq-title">Stage Completed!</h2>
+        <p class="ivq-muted">${escapeHTML(subject)} • ${stage}</p>
+        <div style="font-size:48px;font-weight:800;margin:25px 0">${score}/20</div>
+        <p>You have completed all 20 questions.</p>
+        <div class="ivq-actions">
+          <button class="ivq-btn" data-ivq-action="retry">Try Again</button>
+          <button class="ivq-btn ivq-primary" data-ivq-action="stages">Back to Stages</button>
+        </div>
+      </div>
+    `);
+  }
+
+  // Capture quiz clicks before the older quiz engine.
+  document.addEventListener("click", event => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const quizButton = target.closest('[data-study-tool="quiz"]');
+    if (quizButton) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showSubjects();
+      return;
+    }
+
+    const subjectButton = target.closest("[data-ivq-subject]");
+    if (subjectButton) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      subject = subjectButton.dataset.ivqSubject;
+      showStages();
+      return;
+    }
+
+    const stageButton = target.closest("[data-ivq-stage]");
+    if (stageButton) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      startStage(stageButton.dataset.ivqStage);
+      return;
+    }
+
+    const choiceButton = target.closest("[data-ivq-choice]");
+    if (choiceButton) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      checkChoice(Number(choiceButton.dataset.ivqChoice));
+      return;
+    }
+
+    const actionButton = target.closest("[data-ivq-action]");
+    if (!actionButton) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    switch (actionButton.dataset.ivqAction) {
+      case "exit":
+        workspace.innerHTML = "";
+        break;
+      case "subjects":
+        showSubjects();
+        break;
+      case "stages":
+        showStages();
+        break;
+      case "check":
+        checkIdentification();
+        break;
+      case "next":
+        nextQuestion();
+        break;
+      case "retry":
+        startStage(stage, true);
+        break;
+    }
+  }, true);
+
+  console.log("INTRO-VERTED final three-stage quiz engine loaded.");
+})();
