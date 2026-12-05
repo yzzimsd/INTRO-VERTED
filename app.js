@@ -2921,3 +2921,361 @@ document.getElementById("ivLoginSubmit")?.addEventListener("click", async () => 
     console.error("Automatic login error:", error);
   }
 })();
+
+
+/* ==========================================
+   INTRO-VERTED — 3-STAGE QUIZ ENGINE
+   PART 1: COMPUTER PROGRAMMING
+   ========================================== */
+
+(() => {
+  const workspace = document.getElementById("studyWorkspace");
+
+  if (!workspace || !window.ivQuizBanks) return;
+
+  const programmingIntermediate = [
+    { q: "What programming concept allows a function to call itself to solve smaller versions of a problem?", a: ["recursion", "recursive function"] },
+    { q: "What is the term for a variable declared inside a function and accessible only within that function?", a: ["local variable", "local scope variable"] },
+    { q: "What data structure stores elements as key-value pairs?", a: ["dictionary", "map", "hash map", "associative array"] },
+    { q: "What is the process of converting source code into machine-readable instructions called?", a: ["compilation", "compiling"] },
+    { q: "What type of error occurs when code violates the grammatical rules of a programming language?", a: ["syntax error"] },
+    { q: "What is the programming technique of separating a problem into smaller manageable functions called?", a: ["modular programming", "modularization"] },
+    { q: "What is the value returned when a function does not explicitly return a value in many languages?", a: ["null", "none", "undefined", "void"] },
+    { q: "What is the term for a condition that determines whether a loop continues executing?", a: ["loop condition", "iteration condition"] },
+    { q: "What is the process of locating and correcting defects in a program?", a: ["debugging"] },
+    { q: "What is the name for a variable that can store a value only once after initialization in languages that support immutable variables?", a: ["constant", "immutable variable"] },
+    { q: "What is the technique of testing individual functions or components separately called?", a: ["unit testing"] },
+    { q: "What is the term for a function that accepts another function as an argument or returns a function?", a: ["higher order function", "higher-order function"] },
+    { q: "What is the result of 17 % 5 in a language where % is the remainder operator?", a: ["2", "two"] },
+    { q: "What is the process of converting a value from one data type to another called?", a: ["type conversion", "type casting", "casting"] },
+    { q: "What is the term for a collection where each element is accessed through an index?", a: ["array", "indexed array"] },
+    { q: "What is the programming principle that hides internal implementation details and exposes only necessary operations?", a: ["encapsulation"] },
+    { q: "What is the term for a function calling itself without a reachable stopping condition?", a: ["infinite recursion", "unbounded recursion"] },
+    { q: "What is the name of the logical operator that returns true only when both operands are true?", a: ["logical and", "and operator"] },
+    { q: "What is the practice of checking whether input meets required rules before processing it called?", a: ["input validation", "data validation"] },
+    { q: "What is the term for a value supplied to a function when it is called?", a: ["argument", "actual parameter"] }
+  ];
+
+  const programmingAdvanced = [
+    { q: "What is the time complexity of binary search on a sorted array?", a: ["o(log n)", "logarithmic time", "o(logarithmic n)"] },
+    { q: "What data structure is commonly used by a depth-first search algorithm to track nodes?", a: ["stack"] },
+    { q: "What programming concept allows objects of different classes to be treated through a common interface?", a: ["polymorphism"] },
+    { q: "What is the term for a situation where multiple threads access shared data and the result depends on execution timing?", a: ["race condition"] },
+    { q: "What is the process of improving code structure without changing its external behavior called?", a: ["refactoring"] },
+    { q: "What is the time complexity of a nested loop where each loop independently iterates n times?", a: ["o(n squared)", "o(n^2)", "quadratic time"] },
+    { q: "What is the name of the principle that a class should have only one reason to change?", a: ["single responsibility principle"] },
+    { q: "What is the technique of solving a problem by storing results of overlapping subproblems to avoid repeated work called?", a: ["dynamic programming"] },
+    { q: "What is the term for a function that produces the same output for the same input without side effects?", a: ["pure function"] },
+    { q: "What is the process of checking code changes before integrating them into a shared project called?", a: ["code review", "peer review"] },
+    { q: "What is the term for a reference that points to memory that has already been released?", a: ["dangling pointer"] },
+    { q: "What is the name of the software design principle that recommends depending on abstractions rather than concrete implementations?", a: ["dependency inversion principle"] },
+    { q: "What is the process of allowing one class to acquire properties and methods from another class called?", a: ["inheritance"] },
+    { q: "What is the term for a function that has more than one possible implementation depending on its input types or object?", a: ["overloading", "function overloading", "method overloading"] },
+    { q: "What is the worst-case time complexity of quicksort?", a: ["o(n squared)", "o(n^2)", "quadratic time"] },
+    { q: "What is the term for a system where components communicate through clearly defined interfaces while hiding their internal details?", a: ["abstraction"] },
+    { q: "What is the name of the security weakness caused by failing to properly validate or encode user input before using it in a database query?", a: ["sql injection", "injection vulnerability"] },
+    { q: "What is the process of ensuring that concurrent operations do not interfere with each other called?", a: ["synchronization", "thread synchronization"] },
+    { q: "What is the term for a data structure in which each node points to the next node in a sequence?", a: ["linked list"] },
+    { q: "What is the algorithmic strategy that explores possible solutions and abandons a path when it cannot lead to a valid solution called?", a: ["backtracking"] }
+  ];
+
+  const bank = {
+    "Computer Programming": {
+      Beginner: window.ivQuizBanks["Computer Programming"].map(item => ({
+        type: "choice",
+        question: item[0],
+        choices: item[1],
+        answer: item[2]
+      })),
+      Intermediate: programmingIntermediate.map(item => ({
+        type: "identification",
+        question: item.q,
+        answers: item.a
+      })),
+      Advanced: programmingAdvanced.map(item => ({
+        type: "identification",
+        question: item.q,
+        answers: item.a
+      }))
+    }
+  };
+
+  let subject = "";
+  let stage = "";
+  let questions = [];
+  let index = 0;
+  let score = 0;
+  let answered = false;
+
+  const normalize = value =>
+    String(value || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[^\w\s]/g, "")
+      .replace(/\s+/g, " ");
+
+  function shuffleChoices(question) {
+    const choices = question.choices.map((value, i) => ({
+      value,
+      correct: i === question.answer
+    }));
+
+    for (let i = choices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [choices[i], choices[j]] = [choices[j], choices[i]];
+    }
+
+    return {
+      ...question,
+      choices: choices.map(item => item.value),
+      answer: choices.findIndex(item => item.correct)
+    };
+  }
+
+  function showSubjects() {
+    workspace.innerHTML = `
+      <div class="tool-topline">
+        <span>🧠 STUDY TOOL</span>
+        <h2>Quiz Center</h2>
+        <p>Choose a subject to begin your challenge.</p>
+      </div>
+      <div class="study-list">
+        ${Object.keys(window.ivQuizBanks).map(name => `
+          <button class="study-action primary-action"
+            data-stage-subject="${safeText(name)}">
+            ${safeText(name)} →
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function showStages() {
+    workspace.innerHTML = `
+      <div class="tool-topline">
+        <span>📚 ${safeText(subject)}</span>
+        <h2>Choose Your Difficulty</h2>
+        <p>Each stage contains 20 questions.</p>
+      </div>
+      <div class="study-list">
+        <button class="study-action primary-action" data-stage-level="Beginner">
+          🌱 Beginner — Multiple Choice
+          <small>20 questions</small>
+        </button>
+        <button class="study-action primary-action" data-stage-level="Intermediate">
+          ⚡ Intermediate — Identification
+          <small>20 questions</small>
+        </button>
+        <button class="study-action primary-action" data-stage-level="Advanced">
+          🚀 Advanced — Identification
+          <small>20 questions</small>
+        </button>
+        <button class="study-action subtle-action" data-stage-back>
+          ← Back to Subjects
+        </button>
+      </div>
+    `;
+  }
+
+  function startStage() {
+    const stageBank = bank[subject]?.[stage];
+
+    if (!stageBank || stageBank.length !== 20) {
+      alert("This subject's question bank is not ready yet.");
+      return;
+    }
+
+    questions = stageBank.map(q =>
+      q.type === "choice" ? shuffleChoices(q) : { ...q }
+    );
+
+    index = 0;
+    score = 0;
+    answered = false;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    if (index >= questions.length) {
+      const percent = Math.round(score / 20 * 100);
+      const key = "iv-stage-progress";
+      let progress = {};
+
+      try {
+        progress = JSON.parse(localStorage.getItem(key)) || {};
+      } catch {}
+
+      progress[`${subject}|${stage}`] = {
+        score,
+        total: 20,
+        percent,
+        completedAt: new Date().toISOString()
+      };
+
+      localStorage.setItem(key, JSON.stringify(progress));
+
+      workspace.innerHTML = `
+        <div class="quiz-result">
+          <span>🏆</span>
+          <h2>${stage} Completed!</h2>
+          <p>${safeText(subject)}</p>
+          <strong>${score} / 20</strong>
+          <p>${percent}%</p>
+          <p>${percent >= 75 ? "Great work! 🌟" : "Keep practicing and try again! 💜"}</p>
+          <button class="study-action primary-action" data-stage-again>
+            Try Again
+          </button>
+          <button class="study-action subtle-action" data-stage-back>
+            Choose Another Stage
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    const q = questions[index];
+    const isChoice = q.type === "choice";
+
+    workspace.innerHTML = `
+      <div class="tool-topline">
+        <span>${safeText(subject)} · ${safeText(stage)}</span>
+        <h2>${stage} Quiz</h2>
+        <p>Question ${index + 1} of 20</p>
+      </div>
+      <div class="quiz-progress">
+        <span style="width:${index / 20 * 100}%"></span>
+      </div>
+      <div class="quiz-card">
+        <h3>${safeText(q.question)}</h3>
+        ${isChoice ? `
+          <div class="quiz-choices">
+            ${q.choices.map((choice, i) => `
+              <button class="quiz-choice"
+                data-stage-answer="${i}"
+                ${answered ? "disabled" : ""}>
+                ${String.fromCharCode(65 + i)}. ${safeText(choice)}
+              </button>
+            `).join("")}
+          </div>
+        ` : `
+          <label for="stageIdentification">Your answer</label>
+          <input id="stageIdentification"
+            class="study-search"
+            placeholder="Type your answer..."
+            ${answered ? "disabled" : ""}>
+          ${answered ? "" : `
+            <button class="study-action primary-action"
+              data-stage-submit>
+              Submit Answer
+            </button>
+          `}
+        `}
+        <p id="stageFeedback" class="quiz-feedback"></p>
+        ${answered ? `
+          <button class="study-action primary-action"
+            data-stage-next>
+            ${index === 19 ? "See Results" : "Next Question →"}
+          </button>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  function checkAnswer(value) {
+    if (answered) return;
+
+    const q = questions[index];
+    let correct = false;
+
+    if (q.type === "choice") {
+      correct = Number(value) === q.answer;
+    } else {
+      const entered = normalize(value);
+      correct = q.answers.some(answer =>
+        normalize(answer) === entered
+      );
+    }
+
+    answered = true;
+    if (correct) score++;
+
+    renderQuestion();
+
+    const feedback = document.getElementById("stageFeedback");
+    if (feedback) {
+      feedback.textContent = correct
+        ? "Correct! 🌟"
+        : q.type === "choice"
+          ? `Incorrect. Correct answer: ${q.choices[q.answer]}`
+          : `Incorrect. Accepted answer: ${q.answers[0]}`;
+    }
+  }
+
+  workspace.addEventListener("click", event => {
+    const subjectButton = event.target.closest("[data-stage-subject]");
+    if (subjectButton) {
+      subject = subjectButton.dataset.stageSubject;
+      showStages();
+      return;
+    }
+
+    const levelButton = event.target.closest("[data-stage-level]");
+    if (levelButton) {
+      stage = levelButton.dataset.stageLevel;
+
+      if (!bank[subject]) {
+        alert("This subject will be added in the next update.");
+        return;
+      }
+
+      startStage();
+      return;
+    }
+
+    const answerButton = event.target.closest("[data-stage-answer]");
+    if (answerButton) {
+      checkAnswer(answerButton.dataset.stageAnswer);
+      return;
+    }
+
+    if (event.target.closest("[data-stage-submit]")) {
+      const input = document.getElementById("stageIdentification");
+      if (!input?.value.trim()) {
+        alert("Please type your answer first.");
+        return;
+      }
+      checkAnswer(input.value);
+      return;
+    }
+
+    if (event.target.closest("[data-stage-next]")) {
+      index++;
+      answered = false;
+      renderQuestion();
+      return;
+    }
+
+    if (event.target.closest("[data-stage-again]")) {
+      startStage();
+      return;
+    }
+
+    if (event.target.closest("[data-stage-back]")) {
+      showStages();
+    }
+  });
+
+  // Replace the old Quiz Center entry point.
+  window.ivStartThreeStageQuiz = showSubjects;
+
+  const oldQuizButtons = document.querySelectorAll('[data-study-tool="quiz"]');
+  oldQuizButtons.forEach(button => {
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showSubjects();
+    }, true);
+  });
+
+  console.log("INTRO-VERTED three-stage quiz engine loaded.");
+})();
