@@ -3776,3 +3776,788 @@ document.getElementById("ivLoginSubmit")?.addEventListener("click", async () => 
   console.log("Introduction to Computing: 60 questions registered.");
 })();
 
+
+
+// ==========================================
+// INTRO-VERTED — PART 3
+// MATHEMATICS IN THE MODERN WORLD
+// 20 BEGINNER + 20 INTERMEDIATE + 20 ADVANCED
+// ==========================================
+
+(() => {
+  window.ivStageQuizBankRef = window.ivStageQuizBankRef || {};
+
+  const beginner = [
+    {
+      type: "choice",
+      question: "A student deposits ₱5,000 in an account earning 4% simple interest annually. How much interest is earned after one year?",
+      choices: ["₱100", "₱200", "₱400", "₱500"],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "Which measure of central tendency is most affected by extremely large or small values?",
+      choices: ["Mean", "Median", "Mode", "Quartile"],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "A fair six-sided die is rolled once. What is the probability of obtaining an even number?",
+      choices: ["1/6", "1/3", "1/2", "2/3"],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "What is the next term in the sequence 3, 7, 11, 15, ...?",
+      choices: ["17", "18", "19", "20"],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "A product priced at ₱800 is discounted by 15%. What is its sale price?",
+      choices: ["₱680", "₱700", "₱720", "₱740"],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "Which statement best describes inductive reasoning?",
+      choices: [
+        "Applying a proven rule to a specific case",
+        "Drawing a general conclusion from observed patterns",
+        "Rejecting all conclusions based on evidence",
+        "Using definitions without examining examples"
+      ],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "Find the median of the data set: 4, 8, 10, 12, 16.",
+      choices: ["8", "9", "10", "12"],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "If 5 notebooks cost ₱175, how much will 8 notebooks cost at the same rate?",
+      choices: ["₱250", "₱260", "₱270", "₱280"],
+      answer: 3
+    },
+    {
+      type: "choice",
+      question: "Which of the following is a proposition?",
+      choices: [
+        "The number 12 is even.",
+        "Please close the door.",
+        "What time is it?",
+        "x + 3 = 7"
+      ],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "A class has 18 women and 12 men. What percentage of the class are men?",
+      choices: ["30%", "40%", "45%", "60%"],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "What is the range of the values 6, 9, 13, 17, and 21?",
+      choices: ["13", "14", "15", "16"],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "Which financial concept describes interest earned on both the original principal and accumulated interest?",
+      choices: [
+        "Simple interest",
+        "Discount rate",
+        "Depreciation",
+        "Compound interest"
+      ],
+      answer: 3
+    },
+    {
+      type: "choice",
+      question: "If a map uses a scale of 1:100,000, what real distance is represented by 3 cm on the map?",
+      choices: ["3 km", "30 km", "300 m", "300 km"],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "What is the mode of the data set 2, 4, 4, 5, 7, 8?",
+      choices: ["2", "4", "5", "7"],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "Which statement is logically equivalent to 'If it rains, the ground becomes wet'?",
+      choices: [
+        "If the ground is wet, it rained.",
+        "If it does not rain, the ground is wet.",
+        "If the ground is not wet, it did not rain.",
+        "If it rains, the ground is not wet."
+      ],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "A salary of ₱20,000 increases by 10%. What is the new salary?",
+      choices: ["₱21,000", "₱21,500", "₱21,800", "₱22,000"],
+      answer: 3
+    },
+    {
+      type: "choice",
+      question: "What is the value of 25% expressed as a decimal?",
+      choices: ["0.25", "2.5", "0.025", "25.0"],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "A survey asks 100 students about their preferred learning platform. What is the sample?",
+      choices: [
+        "All students in the country",
+        "The 100 students surveyed",
+        "All learning platforms",
+        "The survey questions"
+      ],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "Which of the following is an example of a geometric sequence?",
+      choices: [
+        "2, 5, 8, 11",
+        "1, 3, 6, 10",
+        "3, 6, 12, 24",
+        "4, 7, 10, 13"
+      ],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "If the probability of an event is 0.8, what is the probability that it will not occur?",
+      choices: ["0.2", "0.4", "0.6", "0.8"],
+      answer: 0
+    }
+  ];
+
+  const intermediate = [
+    {
+      type: "identification",
+      question: "What measure divides an ordered data set into two equal halves?",
+      answers: ["median"]
+    },
+    {
+      type: "identification",
+      question: "What is the statistical measure obtained by subtracting the lowest value from the highest value?",
+      answers: ["range"]
+    },
+    {
+      type: "identification",
+      question: "What type of reasoning moves from specific observations toward a general conclusion?",
+      answers: ["inductive reasoning", "induction"]
+    },
+    {
+      type: "identification",
+      question: "What type of reasoning applies a general rule to reach a conclusion about a specific case?",
+      answers: ["deductive reasoning", "deduction"]
+    },
+    {
+      type: "identification",
+      question: "What is the original amount of money invested or borrowed before interest is added?",
+      answers: ["principal", "principal amount"]
+    },
+    {
+      type: "identification",
+      question: "What is the statistical term for the average obtained by dividing the sum of values by the number of values?",
+      answers: ["arithmetic mean", "mean"]
+    },
+    {
+      type: "identification",
+      question: "What is the branch of mathematics concerned with collecting, organizing, analyzing, and interpreting data?",
+      answers: ["statistics"]
+    },
+    {
+      type: "identification",
+      question: "What is the amount charged for borrowing money, usually expressed as a percentage of the principal?",
+      answers: ["interest rate", "rate of interest"]
+    },
+    {
+      type: "identification",
+      question: "What is the value that appears most frequently in a data set?",
+      answers: ["mode"]
+    },
+    {
+      type: "identification",
+      question: "What is the probability of an event that is certain to happen?",
+      answers: ["1", "one", "100%", "100 percent"]
+    },
+    {
+      type: "identification",
+      question: "What is the process of selecting a smaller group from a population for statistical study?",
+      answers: ["sampling"]
+    },
+    {
+      type: "identification",
+      question: "What is the mathematical term for a statement that is either true or false, but not both?",
+      answers: ["proposition", "logical proposition"]
+    },
+    {
+      type: "identification",
+      question: "What is the amount deducted from the original price of an item?",
+      answers: ["discount"]
+    },
+    {
+      type: "identification",
+      question: "What is the sequence in which each term is obtained by adding a fixed number to the previous term?",
+      answers: ["arithmetic sequence", "arithmetic progression"]
+    },
+    {
+      type: "identification",
+      question: "What is the sequence in which each term is obtained by multiplying the previous term by a fixed nonzero number?",
+      answers: ["geometric sequence", "geometric progression"]
+    },
+    {
+      type: "identification",
+      question: "What is the statistical measure describing how spread out values are around the mean?",
+      answers: ["standard deviation"]
+    },
+    {
+      type: "identification",
+      question: "What is the term for the entire group of individuals or observations being studied?",
+      answers: ["population"]
+    },
+    {
+      type: "identification",
+      question: "What is the financial process of calculating the present value of a future amount?",
+      answers: ["discounting"]
+    },
+    {
+      type: "identification",
+      question: "What is the logical operation that is true only when both component propositions are true?",
+      answers: ["conjunction", "logical conjunction"]
+    },
+    {
+      type: "identification",
+      question: "What is the logical operation that reverses the truth value of a proposition?",
+      answers: ["negation", "logical negation"]
+    }
+  ];
+
+  const advanced = [
+    {
+      type: "identification",
+      question: "What statistical concept describes the average squared distance of observations from the mean?",
+      answers: ["variance", "population variance"]
+    },
+    {
+      type: "identification",
+      question: "What is the statistical term for the value below which a specified percentage of observations fall?",
+      answers: ["percentile"]
+    },
+    {
+      type: "identification",
+      question: "What measure of relative dispersion is calculated by dividing the standard deviation by the mean and multiplying by 100?",
+      answers: ["coefficient of variation", "cv"]
+    },
+    {
+      type: "identification",
+      question: "What is the logical argument form that concludes a statement from a conditional premise and its antecedent?",
+      answers: ["modus ponens"]
+    },
+    {
+      type: "identification",
+      question: "What is the logical argument form that denies the consequent of a conditional statement to infer the denial of its antecedent?",
+      answers: ["modus tollens"]
+    },
+    {
+      type: "identification",
+      question: "What financial concept refers to the current worth of money to be received or paid in the future?",
+      answers: ["present value", "pv"]
+    },
+    {
+      type: "identification",
+      question: "What is the future value of an investment when interest is calculated on both principal and accumulated interest called?",
+      answers: ["compound amount", "future value under compound interest"]
+    },
+    {
+      type: "identification",
+      question: "What statistical measure represents the difference between the third quartile and the first quartile?",
+      answers: ["interquartile range", "iqr"]
+    },
+    {
+      type: "identification",
+      question: "What is the logical statement formed by reversing the hypothesis and conclusion of a conditional statement?",
+      answers: ["converse"]
+    },
+    {
+      type: "identification",
+      question: "What is the logical statement formed by negating both the hypothesis and conclusion of a conditional statement without reversing them?",
+      answers: ["inverse"]
+    },
+    {
+      type: "identification",
+      question: "What is the logical statement formed by reversing and negating both parts of a conditional statement?",
+      answers: ["contrapositive"]
+    },
+    {
+      type: "identification",
+      question: "What sampling method divides a population into groups and randomly selects members from each group?",
+      answers: ["stratified random sampling", "stratified sampling"]
+    },
+    {
+      type: "identification",
+      question: "What is the statistical relationship in which two variables tend to change together, without necessarily implying causation?",
+      answers: ["correlation"]
+    },
+    {
+      type: "identification",
+      question: "What is the financial term for a series of equal payments made at regular intervals?",
+      answers: ["annuity"]
+    },
+    {
+      type: "identification",
+      question: "What is the mathematical method of estimating an unknown population parameter using sample data?",
+      answers: ["statistical estimation", "estimation"]
+    },
+    {
+      type: "identification",
+      question: "What is the probability rule stating that the probability of the union of two mutually exclusive events equals the sum of their probabilities?",
+      answers: ["addition rule of probability", "addition rule"]
+    },
+    {
+      type: "identification",
+      question: "What is the probability of an event occurring given that another event has already occurred called?",
+      answers: ["conditional probability"]
+    },
+    {
+      type: "identification",
+      question: "What is the logical principle stating that a proposition and its negation cannot both be true at the same time?",
+      answers: ["law of noncontradiction", "law of non contradiction"]
+    },
+    {
+      type: "identification",
+      question: "What is the statistical phenomenon in which an extreme observation is likely to be followed by a value closer to the average?",
+      answers: ["regression to the mean", "regression toward the mean"]
+    },
+    {
+      type: "identification",
+      question: "What is the financial measure of the rate at which an investment's value grows over time, accounting for compounding?",
+      answers: ["compound annual growth rate", "cagr"]
+    }
+  ];
+
+  const bank = {
+    Beginner: beginner,
+    Intermediate: intermediate,
+    Advanced: advanced
+  };
+
+  for (const [stage, questions] of Object.entries(bank)) {
+    if (questions.length !== 20) {
+      console.error("Invalid question count:", stage, questions.length);
+      return;
+    }
+  }
+
+  window.ivStageQuizBankRef["Mathematics in the Modern World"] = bank;
+
+  console.log("Mathematics in the Modern World: 60 questions registered.");
+})();
+
+
+// ==========================================
+// INTRO-VERTED — PART 4
+// PHYSICS FOR COMPUTING
+// 20 BEGINNER + 20 INTERMEDIATE + 20 ADVANCED
+// ==========================================
+
+(() => {
+  window.ivStageQuizBankRef = window.ivStageQuizBankRef || {};
+
+  const beginner = [
+    {
+      type: "choice",
+      question: "Which SI unit is used to measure electric current?",
+      choices: ["Volt", "Ampere", "Ohm", "Watt"],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "What is the SI unit of electrical resistance?",
+      choices: ["Joule", "Watt", "Ohm", "Coulomb"],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "Which particle carries a negative electric charge?",
+      choices: ["Proton", "Neutron", "Nucleus", "Electron"],
+      answer: 3
+    },
+    {
+      type: "choice",
+      question: "What happens to the current in a circuit if voltage increases while resistance remains constant?",
+      choices: [
+        "Current increases",
+        "Current decreases",
+        "Current becomes zero",
+        "Resistance doubles"
+      ],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "Which device converts electrical energy into light energy?",
+      choices: ["Transformer", "LED", "Resistor", "Capacitor"],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "What is the SI unit of power?",
+      choices: ["Volt", "Ampere", "Watt", "Ohm"],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "Which law states that voltage equals current multiplied by resistance?",
+      choices: [
+        "Newton's First Law",
+        "Faraday's Law",
+        "Coulomb's Law",
+        "Ohm's Law"
+      ],
+      answer: 3
+    },
+    {
+      type: "choice",
+      question: "Which material is commonly used as a semiconductor in electronic devices?",
+      choices: ["Silicon", "Rubber", "Wood", "Glass"],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "What is the function of a resistor in an electrical circuit?",
+      choices: [
+        "To store magnetic energy",
+        "To limit or control current",
+        "To generate electricity",
+        "To convert AC into DC"
+      ],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "Which form of energy is stored in a charged capacitor?",
+      choices: [
+        "Mechanical energy",
+        "Nuclear energy",
+        "Electrical potential energy",
+        "Chemical energy"
+      ],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "What happens when two like electric charges are brought close together?",
+      choices: [
+        "They attract",
+        "They disappear",
+        "They become neutral",
+        "They repel"
+      ],
+      answer: 3
+    },
+    {
+      type: "choice",
+      question: "Which quantity is measured in volts?",
+      choices: [
+        "Electric potential difference",
+        "Electric current",
+        "Resistance",
+        "Power"
+      ],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "Which type of current periodically changes direction?",
+      choices: ["Direct current", "Alternating current", "Static current", "Ground current"],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "What is the primary purpose of a fuse?",
+      choices: [
+        "To increase voltage",
+        "To store charge",
+        "To protect a circuit from excessive current",
+        "To improve signal frequency"
+      ],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "Which electromagnetic wave is commonly used for wireless communication?",
+      choices: ["Gamma rays", "X-rays", "Ultraviolet rays", "Radio waves"],
+      answer: 3
+    },
+    {
+      type: "choice",
+      question: "What is the approximate speed of light in a vacuum?",
+      choices: [
+        "3 × 10^8 m/s",
+        "3 × 10^6 m/s",
+        "3 × 10^4 m/s",
+        "3 × 10^2 m/s"
+      ],
+      answer: 0
+    },
+    {
+      type: "choice",
+      question: "Which component stores electrical charge temporarily?",
+      choices: ["Diode", "Capacitor", "Switch", "Transistor"],
+      answer: 1
+    },
+    {
+      type: "choice",
+      question: "What is the SI unit of frequency?",
+      choices: ["Newton", "Joule", "Hertz", "Pascal"],
+      answer: 2
+    },
+    {
+      type: "choice",
+      question: "Which device allows current to flow mainly in one direction?",
+      choices: ["Resistor", "Inductor", "Capacitor", "Diode"],
+      answer: 3
+    },
+    {
+      type: "choice",
+      question: "What is the total resistance of two 4-ohm resistors connected in series?",
+      choices: ["8 ohms", "4 ohms", "2 ohms", "16 ohms"],
+      answer: 0
+    }
+  ];
+
+  const intermediate = [
+    {
+      type: "identification",
+      question: "What law states that the total current entering a junction equals the total current leaving it?",
+      answers: ["kirchhoffs current law", "kirchhoff's current law", "kcl"]
+    },
+    {
+      type: "identification",
+      question: "What law states that the algebraic sum of voltage changes around a closed loop is zero?",
+      answers: ["kirchhoffs voltage law", "kirchhoff's voltage law", "kvl"]
+    },
+    {
+      type: "identification",
+      question: "What is the rate of flow of electric charge through a conductor called?",
+      answers: ["electric current", "current"]
+    },
+    {
+      type: "identification",
+      question: "What is the opposition to the flow of alternating current caused by resistance and reactance called?",
+      answers: ["impedance"]
+    },
+    {
+      type: "identification",
+      question: "What is the number of complete cycles of a periodic signal per second?",
+      answers: ["frequency"]
+    },
+    {
+      type: "identification",
+      question: "What is the time required for one complete cycle of a periodic wave?",
+      answers: ["period", "time period"]
+    },
+    {
+      type: "identification",
+      question: "What electronic component amplifies or switches electrical signals using a semiconductor?",
+      answers: ["transistor"]
+    },
+    {
+      type: "identification",
+      question: "What is the opposition offered by an inductor or capacitor to alternating current called?",
+      answers: ["reactance"]
+    },
+    {
+      type: "identification",
+      question: "What is the process of converting alternating current into direct current?",
+      answers: ["rectification"]
+    },
+    {
+      type: "identification",
+      question: "What is the process of converting direct current into alternating current?",
+      answers: ["inversion", "dc to ac conversion"]
+    },
+    {
+      type: "identification",
+      question: "What is the energy transferred per unit time in an electrical circuit?",
+      answers: ["electrical power", "power"]
+    },
+    {
+      type: "identification",
+      question: "What is the instrument used to measure electric current in a circuit?",
+      answers: ["ammeter"]
+    },
+    {
+      type: "identification",
+      question: "What instrument measures the potential difference between two points?",
+      answers: ["voltmeter"]
+    },
+    {
+      type: "identification",
+      question: "What is the semiconductor region formed when p-type and n-type materials are joined?",
+      answers: ["pn junction", "p-n junction"]
+    },
+    {
+      type: "identification",
+      question: "What is the phenomenon in which a changing magnetic field induces an electromotive force?",
+      answers: ["electromagnetic induction", "magnetic induction"]
+    },
+    {
+      type: "identification",
+      question: "What is the minimum energy required to remove an electron from a material's surface?",
+      answers: ["work function"]
+    },
+    {
+      type: "identification",
+      question: "What is the opposition to current flow that occurs in a circuit element?",
+      answers: ["resistance", "electrical resistance"]
+    },
+    {
+      type: "identification",
+      question: "What is the device used to increase or decrease AC voltage through electromagnetic induction?",
+      answers: ["transformer"]
+    },
+    {
+      type: "identification",
+      question: "What is the maximum displacement of a wave from its equilibrium position called?",
+      answers: ["amplitude"]
+    },
+    {
+      type: "identification",
+      question: "What is the distance between two consecutive points in phase on a wave called?",
+      answers: ["wavelength"]
+    }
+  ];
+
+  const advanced = [
+    {
+      type: "identification",
+      question: "What theorem states that a linear circuit can be replaced by an equivalent voltage source in series with a resistance?",
+      answers: ["thevenins theorem", "thevenin's theorem"]
+    },
+    {
+      type: "identification",
+      question: "What theorem states that a linear circuit can be represented by an equivalent current source in parallel with a resistance?",
+      answers: ["nortons theorem", "norton's theorem"]
+    },
+    {
+      type: "identification",
+      question: "What principle states that the current through a load is maximum when load resistance equals source resistance in a resistive network?",
+      answers: ["maximum power transfer theorem", "maximum power transfer"]
+    },
+    {
+      type: "identification",
+      question: "What is the ratio of the useful output power to the input power of a system?",
+      answers: ["efficiency", "power efficiency"]
+    },
+    {
+      type: "identification",
+      question: "What is the opposition to alternating current that combines resistance and reactance called?",
+      answers: ["impedance"]
+    },
+    {
+      type: "identification",
+      question: "What is the frequency at which an RLC circuit's inductive and capacitive reactances are equal called?",
+      answers: ["resonant frequency", "resonance frequency"]
+    },
+    {
+      type: "identification",
+      question: "What is the ratio of the real power to apparent power in an AC circuit?",
+      answers: ["power factor"]
+    },
+    {
+      type: "identification",
+      question: "What is the semiconductor device commonly used to control current through a gate terminal called?",
+      answers: ["mosfet", "metal oxide semiconductor field effect transistor"]
+    },
+    {
+      type: "identification",
+      question: "What is the gradual loss of electrical energy in a capacitor due to internal resistance called?",
+      answers: ["dielectric loss", "capacitor loss"]
+    },
+    {
+      type: "identification",
+      question: "What is the frequency range of a signal containing most of its significant energy called?",
+      answers: ["bandwidth"]
+    },
+    {
+      type: "identification",
+      question: "What is the minimum sampling frequency required to reconstruct a band-limited signal without aliasing?",
+      answers: ["nyquist rate", "nyquist frequency", "twice the maximum frequency"]
+    },
+    {
+      type: "identification",
+      question: "What phenomenon causes different frequency components of a signal to appear as lower frequencies after insufficient sampling?",
+      answers: ["aliasing"]
+    },
+    {
+      type: "identification",
+      question: "What is the ratio of output signal power to noise power called?",
+      answers: ["signal to noise ratio", "signal-to-noise ratio", "snr"]
+    },
+    {
+      type: "identification",
+      question: "What is the energy band in a semiconductor that contains mobile electrons called?",
+      answers: ["conduction band"]
+    },
+    {
+      type: "identification",
+      question: "What is the energy band in a semiconductor that is normally occupied by valence electrons called?",
+      answers: ["valence band"]
+    },
+    {
+      type: "identification",
+      question: "What is the process of adding controlled impurities to a pure semiconductor to change its electrical properties?",
+      answers: ["doping", "semiconductor doping"]
+    },
+    {
+      type: "identification",
+      question: "What is the time constant of a simple RC circuit equal to?",
+      answers: ["resistance times capacitance", "rc", "rc time constant"]
+    },
+    {
+      type: "identification",
+      question: "What is the physical quantity measured in webers and representing magnetic flux?",
+      answers: ["magnetic flux"]
+    },
+    {
+      type: "identification",
+      question: "What is the phenomenon in which an alternating magnetic field induces an opposing electromotive force in a conductor?",
+      answers: ["lenzs law", "lenz's law"]
+    },
+    {
+      type: "identification",
+      question: "What is the conversion of an analog signal into a digital representation through sampling and quantization called?",
+      answers: ["analog to digital conversion", "analog-to-digital conversion", "adc"]
+    }
+  ];
+
+  const bank = {
+    Beginner: beginner,
+    Intermediate: intermediate,
+    Advanced: advanced
+  };
+
+  for (const [stage, questions] of Object.entries(bank)) {
+    if (questions.length !== 20) {
+      console.error("Invalid question count:", stage, questions.length);
+      return;
+    }
+  }
+
+  window.ivStageQuizBankRef["Physics for Computing"] = bank;
+
+  console.log("Physics for Computing: 60 questions registered.");
+})();
+
