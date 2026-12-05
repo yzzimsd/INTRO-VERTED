@@ -311,14 +311,22 @@ if (!dashboard || !learningCard || document.getElementById("ivLearningHub")) ret
       });
     }
 
-    button.addEventListener("click", () => {
-      hub.classList.add("iv-open");
-      renderCategories();
-      detail.innerHTML = `
-        <h2>Welcome to your Learning Hub! 💜</h2>
-        <p>Choose a category to explore its lessons and topics.</p>
-      `;
-    });
+    document.addEventListener("click", (event) => {
+  const card = event.target.closest('[data-feature="LearningHub"]');
+  if (!card) return;
+
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  hub.classList.add("iv-open");
+  renderCategories();
+  search.value = "";
+
+  detail.innerHTML = `
+    <h2>Welcome to your Learning Hub! 💜</h2>
+    <p>Choose a category to explore its lessons and topics.</p>
+  `;
+}, true);
 
     hub.querySelector("#ivHubClose").addEventListener("click", () => {
       hub.classList.remove("iv-open");
