@@ -1,4 +1,3 @@
-
 /* ==========================================
    INTRO-VERTED — LEARNING HUB
    Coding • Laboratory • Capstone • IT
@@ -188,20 +187,10 @@
     const dashboard = document.getElementById("dashboard");
     if (!dashboard || document.getElementById("ivLearningButton")) return;
 
-    const button = document.createElement("button");
-    button.id = "ivLearningButton";
-    button.innerHTML = `
-      <span>🌈 LEARNING HUB</span>
-      <strong>📖 Explore All Learning Sections</strong>
-      <small>Coding, laboratory, capstone, anatomy, and more</small>
-    `;
+    const dashboard = document.getElementById("dashboard");
+const learningCard = dashboard?.querySelector('[data-feature="LearningHub"]');
 
-    const featureGrid = dashboard.querySelector(".feature-grid");
-    if (featureGrid) {
-      featureGrid.insertAdjacentElement("afterend", button);
-    } else {
-      dashboard.appendChild(button);
-    }
+if (!dashboard || !learningCard || document.getElementById("ivLearningHub")) return;
 
     const hub = document.createElement("section");
     hub.id = "ivLearningHub";
