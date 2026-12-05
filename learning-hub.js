@@ -2566,4 +2566,63 @@
     }
   });
 
+  // ==========================================
+  // LESSON NEXT / PREVIOUS NAVIGATION
+  // ==========================================
+
+  let ivCurrentLessonNumber = 0;
+
+  const ivOriginalOpenLesson = openLesson;
+
+  openLesson = function(index) {
+    const parent = currentLanguage || currentCategory;
+    const lessons = parent?.lessons || [];
+
+    if (!lessons[index]) return;
+
+    ivCurrentLessonNumber = index;
+    ivOriginalOpenLesson(index);
+
+    const panel = content.querySelector(".iv-hub-panel");
+    if (!panel) return;
+
+    const navigation = document.createElement("div");
+
+    navigation.style.cssText =
+      "display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;";
+
+    navigation.innerHTML = `
+      <button class="iv-hub-btn secondary"
+        data-iv-navigation="previous"
+        ${index === 0 ? "disabled" : ""}>
+        ← Previous
+      </button>
+
+      <span style="font-size:13px;color:#82758f">
+        Lesson ${index + 1} of ${lessons.length}
+      </span>
+
+      <button class="iv-hub-btn"
+        data-iv-navigation="next"
+        ${index === lessons.length - 1 ? "disabled" : ""}>
+        Next →
+      </button>
+    `;
+
+    panel.appendChild(navigation);
+  };
+
+  hub.addEventListener("click", function(event) {
+    const button = event.target.closest("[data-iv-navigation]");
+    if (!button || button.disabled) return;
+
+    if (button.dataset.ivNavigation === "previous") {
+      openLesson(ivCurrentLessonNumber - 1);
+    }
+
+    if (button.dataset.ivNavigation === "next") {
+      openLesson(ivCurrentLessonNumber + 1);
+    }
+  });
+
 })();
