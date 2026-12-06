@@ -3283,21 +3283,19 @@ document.getElementById("ivLoginSubmit")?.addEventListener("click", async () => 
 
 /* ==========================================
    INTRO-VERTED — SHARED QUIZ BANK CONNECTION
+   FIXED VERSION
    ========================================== */
 
 (() => {
-  // Create a shared question-bank registry.
   window.ivStageQuizBankRef =
     window.ivStageQuizBankRef || {};
 
-  // Connect the existing Computer Programming
-  // questions from the original quiz engine.
   if (
-    window.ivQuizBanks &&
-    window.ivQuizBanks["Computer Programming"]
+    typeof ivQuizBanks !== "undefined" &&
+    ivQuizBanks["Computer Programming"]
   ) {
     window.ivStageQuizBankRef["Computer Programming"] = {
-      Beginner: window.ivQuizBanks["Computer Programming"].map(item => ({
+      Beginner: ivQuizBanks["Computer Programming"].map(item => ({
         type: "choice",
         question: item[0],
         choices: item[1],
@@ -3306,9 +3304,8 @@ document.getElementById("ivLoginSubmit")?.addEventListener("click", async () => 
     };
   }
 
-  console.log("INTRO-VERTED shared quiz bank is ready.");
+  console.log("Computer Programming Beginner connected!");
 })();
-
 
 /* ==========================================
    INTRO-VERTED — QUIZ BANK CONNECTION
