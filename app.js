@@ -5049,3 +5049,78 @@ if (
 
   console.log("INTRO-VERTED final three-stage quiz engine loaded.");
 })();
+
+
+/* ==========================================
+   INTRO-VERTED — USAGE TRACKING
+   ========================================== */
+
+(() => {
+  const db = window.ivSupabaseClient;
+
+  if (!db) {
+    console.warn("INTRO-VERTED analytics: Supabase unavailable.");
+    return;
+  }
+
+  let visitorId = localStorage.getItem("iv_visitor_id");
+
+  if (!visitorId) {
+    visitorId = crypto.randomUUID();
+    localStorage.setItem("iv_visitor_id", visitorId);
+  }
+
+  let sessionStart = Date.now();
+  let activeSection = "Home";
+  let saving = false;
+
+  document.querySelectorAll("[data-feature]").forEach(button => {
+    button.addEventListener("click", () => {
+      activeSection = button.dataset.feature || "Home";
+    });
+  });
+
+  async function saveUsage() {
+    if (saving || !sessionStart) return;
+
+    const duration = Math.floor((Date.now() - sessionStart) / 1000);
+
+    if (duration < 1) return;
+
+    saving = true;
+    const startedAt = new Date(sessionStart).toISOString();
+    sessionStart = null;
+
+    try {
+      const { error } = await db
+        .from("iv_usage_sessions")
+        .insert({
+          visitor_id: visitorId,
+          started_at: startedAt,
+          ended_at: new Date().toISOString(),
+          duration_seconds: duration,
+          page_section: activeSection
+        });
+
+      if (error) throw error;
+
+      console.log("INTRO-VERTED usage saved!");
+    } catch (error) {
+      console.error("Usage tracking error:", error);
+    } finally {
+      saving = false;
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      saveUsage();
+    } else if (!sessionStart) {
+      sessionStart = Date.now();
+    }
+  });
+
+  window.addEventListener("pagehide", saveUsage);
+
+  console.log("INTRO-VERTED usage tracking activated!");
+})();
