@@ -5124,3 +5124,34 @@ if (
 
   console.log("INTRO-VERTED usage tracking activated!");
 })();
+
+
+// INTRO-VERTED — LOGOUT BUTTON
+document.getElementById("ivLogoutButton")?.addEventListener("click", async () => {
+  const confirmLogout = confirm("Are you sure you want to log out?");
+
+  if (!confirmLogout) return;
+
+  const button = document.getElementById("ivLogoutButton");
+  button.disabled = true;
+  button.textContent = "Logging out...";
+
+  try {
+    const { error } = await ivAuth.auth.signOut();
+
+    if (error) throw error;
+
+    localStorage.removeItem("introverted-nickname");
+    localStorage.removeItem("introverted-mode");
+
+    alert("You have successfully logged out! 💜");
+    showScreen(welcome);
+
+  } catch (error) {
+    console.error("Logout error:", error);
+    alert("Unable to log out. Please try again.");
+    button.disabled = false;
+    button.textContent = "Log Out";
+  }
+});
+
