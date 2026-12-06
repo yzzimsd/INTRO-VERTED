@@ -1,0 +1,256 @@
+
+/* INTRO-VERTED — PRIVATE ADMIN DASHBOARD */
+(() => {
+  const ADMIN_UID = "b57370f9-eedb-420f-8513-25279fde742d";
+  const db = window.ivSupabaseClient;
+
+  if (!db) {
+    console.warn("Admin dashboard: Supabase unavailable.");
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #ivAdminOpen {
+      position:fixed;right:16px;bottom:18px;z-index:9998;
+      border:0;border-radius:24px;padding:12px 16px;
+      background:#8d69c6;color:white;font-weight:800;
+      display:none;box-shadow:0 5px 18px #0003;
+    }
+    #ivAdminPanel {
+      position:fixed;inset:0;z-index:9999;
+      background:var(--bg,#171321);color:var(--text,#fff);
+      overflow:auto;padding:20px;display:none;box-sizing:border-box;
+    }
+    #ivAdminPanel .wrap {max-width:850px;margin:auto;padding-bottom:40px}
+    #ivAdminPanel .top {display:flex;justify-content:space-between;align-items:center;gap:10px}
+    #ivAdminPanel button {
+      border:0;border-radius:12px;padding:10px 14px;
+      background:#9b7bd0;color:white;font-weight:700;
+    }
+    #ivAdminPanel .card,#ivAdminPanel .stat {
+      background:var(--panel,#292238);
+      border:1px solid #bda5e8;border-radius:16px;padding:15px;margin:12px 0;
+    }
+    #ivAdminPanel .grid {
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+    }
+    #ivAdminPanel .stat strong {display:block;font-size:25px;margin-top:5px}
+    #ivAdminPanel .muted {opacity:.75;font-size:13px}
+    #ivAdminPanel .feedback-item {
+      border-top:1px solid #bda5e855;padding:12px 0;overflow-wrap:anywhere;
+    }
+    @media(min-width:600px) {
+      #ivAdminPanel .grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+    }
+  `;
+  document.head.appendChild(style);
+
+  const openButton = document.createElement("button");
+  openButton.id = "ivAdminOpen";
+  openButton.textContent = "🔐 Admin";
+  document.body.appendChild(openButton);
+
+  const panel = document.createElement("section");
+  panel.id = "ivAdminPanel";
+  panel.innerHTML = `
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <p class="muted">INTRO-VERTED • PRIVATE AREA</p>
+          <h1>📊 Admin Dashboard</h1>
+        </div>
+        <button id="ivAdminClose">Close ✕</button>
+      </div>
+
+      <p class="muted">
+        Anonymous browser-based visitor estimates, not verified people.
+      </p>
+
+      <div class="grid">
+        <div class="stat">Total visitors<strong id="ivVisitors">—</strong></div>
+        <div class="stat">Today<strong id="ivToday">—</strong></div>
+        <div class="stat">Last 7 days<strong id="ivWeek">—</strong></div>
+        <div class="stat">Last 30 days<strong id="ivMonth">—</strong></div>
+      </div>
+
+      <div class="card">
+        <h2>⏱️ Average session duration</h2>
+        <strong id="ivAverage">—</strong>
+      </div>
+
+      <div class="card">
+        <h2>🌷 Popular sections</h2>
+        <div id="ivSections">Loading...</div>
+      </div>
+
+      <div class="card">
+        <h2>💌 User Feedback</h2>
+        <div id="ivFeedback">Loading...</div>
+      </div>
+
+      <p id="ivAdminMessage" class="muted"></p>
+      <button id="ivAdminRefresh">↻ Refresh data</button>
+    </div>
+  `;
+  document.body.appendChild(panel);
+
+  const el = id => document.getElementById(id);
+
+  async function checkAdmin() {
+    const { data, error } = await db.auth.getSession();
+    const isAdmin =
+      !error && data.session?.user?.id === ADMIN_UID;
+
+    openButton.style.display = isAdmin ? "block" : "none";
+    return isAdmin;
+  }
+
+  function countVisitors(rows, fromDate = null) {
+    const visitors = new Set();
+
+    rows.forEach(row => {
+      if (!fromDate || new Date(row.started_at) >= fromDate) {
+        visitors.add(row.visitor_id);
+      }
+    });
+
+    return visitors.size;
+  }
+
+  function formatDuration(seconds) {
+    const total = Math.max(0, Math.round(seconds || 0));
+    const minutes = Math.floor(total / 60);
+    const remaining = total % 60;
+
+    return minutes
+      ? `${minutes} min ${remaining} sec`
+      : `${remaining} sec`;
+  }
+
+  async function loadDashboard() {
+    el("ivAdminMessage").textContent = "Loading dashboard...";
+
+    if (!(await checkAdmin())) {
+      el("ivAdminMessage").textContent =
+        "Admin access required. Sign in with your admin account.";
+      return;
+    }
+
+    const [usageResult, feedbackResult] = await Promise.all([
+      db.from("iv_usage_sessions")
+        .select("visitor_id,started_at,duration_seconds,page_section"),
+
+      db.from("iv_feedback")
+        .select("rating,category,message,created_at")
+        .order("created_at", { ascending: false })
+        .limit(100)
+    ]);
+
+    if (usageResult.error || feedbackResult.error) {
+      el("ivAdminMessage").textContent =
+        "Error loading data: " +
+        (usageResult.error?.message || feedbackResult.error?.message);
+      return;
+    }
+
+    const rows = usageResult.data || [];
+    const now = new Date();
+
+    const today = new Date(now);
+    today.setHours(0, 0, 0, 0);
+
+    const week = new Date(now);
+    week.setDate(week.getDate() - 7);
+
+    const month = new Date(now);
+    month.setDate(month.getDate() - 30);
+
+    el("ivVisitors").textContent = countVisitors(rows);
+    el("ivToday").textContent = countVisitors(rows, today);
+    el("ivWeek").textContent = countVisitors(rows, week);
+    el("ivMonth").textContent = countVisitors(rows, month);
+
+    const average = rows.length
+      ? rows.reduce(
+          (sum, row) => sum + Number(row.duration_seconds || 0), 0
+        ) / rows.length
+      : 0;
+
+    el("ivAverage").textContent = formatDuration(average);
+
+    const counts = {};
+
+    rows.forEach(row => {
+      const section = row.page_section || "Home";
+      counts[section] = (counts[section] || 0) + 1;
+    });
+
+    const sorted = Object.entries(counts)
+      .sort((a, b) => b[1] - a[1]);
+
+    const sectionBox = el("ivSections");
+    sectionBox.replaceChildren();
+
+    if (!sorted.length) {
+      sectionBox.textContent = "No activity recorded yet.";
+    } else {
+      sorted.slice(0, 8).forEach(([name, count]) => {
+        const line = document.createElement("p");
+        line.textContent = `${name} — ${count} sessions`;
+        sectionBox.appendChild(line);
+      });
+    }
+
+    const feedbackBox = el("ivFeedback");
+    feedbackBox.replaceChildren();
+
+    const feedback = feedbackResult.data || [];
+
+    if (!feedback.length) {
+      feedbackBox.textContent = "No feedback submitted yet.";
+    } else {
+      feedback.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "feedback-item";
+
+        const heading = document.createElement("strong");
+        heading.textContent =
+          `${item.category} • ${
+            item.rating ? "⭐".repeat(item.rating) : "No rating"
+          }`;
+
+        const date = document.createElement("p");
+        date.className = "muted";
+        date.textContent = item.created_at
+          ? new Date(item.created_at).toLocaleString()
+          : "";
+
+        const message = document.createElement("p");
+        message.textContent = item.message || "";
+
+        card.append(heading, date, message);
+        feedbackBox.appendChild(card);
+      });
+    }
+
+    el("ivAdminMessage").textContent =
+      "Dashboard updated successfully.";
+  }
+
+  openButton.addEventListener("click", () => {
+    panel.style.display = "block";
+    loadDashboard();
+  });
+
+  el("ivAdminClose").addEventListener("click", () => {
+    panel.style.display = "none";
+  });
+
+  el("ivAdminRefresh").addEventListener("click", loadDashboard);
+
+  checkAdmin();
+  db.auth.onAuthStateChange(() => checkAdmin());
+
+  console.log("INTRO-VERTED Admin Dashboard loaded.");
+})();
