@@ -8,6 +8,9 @@
   <title>INTRO-VERTED | Learn. Play. Grow.</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
+
+
 <body>
 
   <!-- THEME AND SOUND CONTROLS -->
@@ -642,5 +645,170 @@
 <script src="app.js"></script>
 <script src="admin-dashboard.js"></script>
 <script src="learning-hub.js"></script>
+
+
+<!-- INTRO-VERTED PUBLIC FEEDBACK -->
+<style>
+  #ivFeedbackOpen {
+    position:fixed;
+    left:16px;
+    bottom:18px;
+    z-index:9990;
+    background:#9b7bd0;
+    color:white;
+    border:0;
+    border-radius:25px;
+    padding:13px 18px;
+    font-weight:bold;
+  }
+
+  #ivFeedbackPanel {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9991;
+    background:#171321;
+    color:white;
+    padding:22px;
+    overflow:auto;
+  }
+
+  #ivFeedbackPanel .feedback-box {
+    max-width:480px;
+    margin:35px auto;
+    background:#292238;
+    padding:22px;
+    border-radius:20px;
+  }
+
+  #ivFeedbackPanel input,
+  #ivFeedbackPanel select,
+  #ivFeedbackPanel textarea {
+    box-sizing:border-box;
+    width:100%;
+    padding:12px;
+    margin:8px 0 16px;
+    border-radius:10px;
+    border:1px solid #bda5e8;
+    background:#fff;
+    color:#222;
+  }
+
+  #ivFeedbackPanel button {
+    padding:12px 16px;
+    border:0;
+    border-radius:12px;
+    background:#9b7bd0;
+    color:white;
+    font-weight:bold;
+    margin:5px;
+  }
+</style>
+
+<button id="ivFeedbackOpen" type="button">💌 Feedback</button>
+
+<div id="ivFeedbackPanel">
+  <div class="feedback-box">
+    <h2>💜 Share Your Feedback</h2>
+    <p>We'd love to hear your thoughts about INTRO-VERTED!</p>
+
+    <form id="ivFeedbackForm">
+      <label>How would you rate us?</label>
+      <select id="ivFeedbackRating" required>
+        <option value="">Choose a rating</option>
+        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+        <option value="4">⭐⭐⭐⭐ Good</option>
+        <option value="3">⭐⭐⭐ Okay</option>
+        <option value="2">⭐⭐ Needs improvement</option>
+        <option value="1">⭐ Poor</option>
+      </select>
+
+      <label>Feedback category</label>
+      <select id="ivFeedbackCategory" required>
+        <option value="">Choose a category</option>
+        <option value="Suggestions">Suggestions</option>
+        <option value="New Features">New Features</option>
+        <option value="General Feedback">General Feedback</option>
+      </select>
+
+      <label>Your message</label>
+      <textarea id="ivFeedbackMessage"
+        rows="5"
+        maxlength="1500"
+        placeholder="Share your thoughts here..."
+        required></textarea>
+
+      <p style="font-size:12px;opacity:.75">
+        Please don't include passwords, contact details, or other private information.
+      </p>
+
+      <button type="submit">Submit Feedback 💜</button>
+      <button type="button" id="ivFeedbackClose">Close</button>
+
+      <p id="ivFeedbackStatus" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+(() => {
+  const open = document.getElementById("ivFeedbackOpen");
+  const panel = document.getElementById("ivFeedbackPanel");
+  const form = document.getElementById("ivFeedbackForm");
+  const status = document.getElementById("ivFeedbackStatus");
+
+  open.addEventListener("click", () => {
+    panel.style.display = "block";
+  });
+
+  document.getElementById("ivFeedbackClose")
+    .addEventListener("click", () => {
+      panel.style.display = "none";
+    });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const db = window.ivSupabaseClient;
+
+    if (!db) {
+      status.textContent = "Connection unavailable. Please try again later.";
+      return;
+    }
+
+    const rating = Number(
+      document.getElementById("ivFeedbackRating").value
+    );
+
+    const category =
+      document.getElementById("ivFeedbackCategory").value;
+
+    const message =
+      document.getElementById("ivFeedbackMessage").value.trim();
+
+    if (!rating || !category || !message) {
+      status.textContent = "Please complete all fields.";
+      return;
+    }
+
+    status.textContent = "Sending feedback...";
+
+    const { error } = await db
+      .from("iv_feedback")
+      .insert([{ rating, category, message }]);
+
+    if (error) {
+      console.error(error);
+      status.textContent = "Couldn't submit. Please try again.";
+      return;
+    }
+
+    form.reset();
+    status.textContent = "Thank you! Your feedback was submitted. 💜";
+  });
+})();
+</script>
+<!-- END INTRO-VERTED PUBLIC FEEDBACK -->
+
 </body>
 </html>
