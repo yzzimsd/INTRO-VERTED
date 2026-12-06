@@ -4619,6 +4619,23 @@ document.getElementById("ivLoginSubmit")?.addEventListener("click", async () => 
     {type:"identification",question:"What is the process of restructuring code to improve its design without changing its external behavior called?",answers:["refactoring","code refactoring"]}
   ];
 
+// FIX: Ensure Computer Programming Beginner is registered
+if (
+  typeof ivQuizBanks !== "undefined" &&
+  ivQuizBanks["Computer Programming"]
+) {
+  banks["Computer Programming"] =
+    banks["Computer Programming"] || {};
+
+  banks["Computer Programming"].Beginner =
+    ivQuizBanks["Computer Programming"].map(item => ({
+      type: "choice",
+      question: item[0],
+      choices: item[1],
+      answer: item[2]
+    }));
+}
+
   // Validate all subject banks.
   const requiredSubjects = [
     "Computer Programming",
